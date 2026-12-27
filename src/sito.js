@@ -37,11 +37,12 @@ function pose(nome, l, a, capitolo, libero) {
   if (nome === 'capitolo') {
     let q;
     if (largo) {
-      const f = Math.min(l * 0.62, a * 0.94, 1000);
+      const f = Math.min(l * 0.62, a * 0.94, 1300);
       const S = Math.min((f / 2 + 46) / 4.72, a / 9.2);
       q = { ...FERMO, S, ax: l / 2, ay: a * 0.885 };
     } else {
-      q = { ...FERMO, S: Math.min(l / 13.9, a * 0.31 / 8.6), ax: l / 2, ay: a - Math.min(l / 13.9, a * 0.036) * 1.9 };
+      const S = Math.min(l / 13.9, a * 0.046);
+      q = { ...FERMO, S, ax: l / 2, ay: a - S * 1.75 };
     }
     const n = capitolo >= 5 ? 0.75 : capitolo >= 2 ? 0.25 : 0;
     return [{ ...q, cresce: TAPPE[capitolo], notte: n }, { ...q, cresce: TAPPE[capitolo + 1], notte: n }];
@@ -51,11 +52,9 @@ function pose(nome, l, a, capitolo, libero) {
     const q = { ...FERMO, cresce: 1, notte: 1, fiato: 1, ax: l / 2 };
     return [{ ...q, S, ay: a * 0.74, occhi: 0 }, { ...q, S: S * 1.15, ay: a * 0.785, occhi: 1 }];
   }
-  if (nome === 'fine' || nome === 'riserbo') {
+  if (nome === 'fine') {
     const q = largo ? { ...profilo, S: Math.min(a / 15.8, l / 16), ax: l * 0.25, ay: a * 0.86 } : sopra(12.6);
     const v = { ...FERMO, ...q, gira: 0.16, cresce: 1 };
-    // Prima dell'ultima sezione aspetta sotto lo schermo.
-    if (nome === 'riserbo') v.ay = a * 2.2;
     return [v, v];
   }
   return null;
@@ -64,6 +63,8 @@ function pose(nome, l, a, capitolo, libero) {
 const sezioni = [...document.querySelectorAll('[data-posa]')].map((el) => ({
   el, posa: el.dataset.posa, campo: rgb(el.dataset.campo), scuro: el.matches('.chiaro, .notte'),
   opaca: el.matches('.foglio'), demo: null,
+  testo: el.querySelector('.inizio-testo, .svolta-testo, .capitolo-testo, .sguardo h2'),
+  fondo: el.matches('.foglio') ? getComputedStyle(el).backgroundColor.match(/\d+/g).slice(0, 3).map(Number) : null,
   // Il momento da mostrare a chi non vuole movimento.
   ferma: Number(el.dataset.ferma || 1)
 }));
@@ -75,7 +76,7 @@ function spazio(s, r) {
   const t = s.el.querySelector('.inizio-testo, .fine-testo');
   if (!t) return 0;
   const su = t.getBoundingClientRect().top - r.top;
-  return s.posa === 'fine' ? su - Math.max(0, r.height - alta) : su;
+  return su;
 }
 
 let chiavi = [], alta = 1;
@@ -90,17 +91,29 @@ function misura() {
     s.corsa = Math.max(1, r.height - alta);
     const p = pose(s.posa, l, alta, s.numero, spazio(s, r));
     if (!p) continue;
-    chiavi.push([s.su, p[0]], [Math.max(s.su + 1, s.giu - alta), p[1]]);
+    // Il primo e l'ultimo cervo scorrono insieme al loro testo, così non ci finiscono sopra.
+    const lega = (y) => ({ ...p[0], ay: p[0].ay + s.su - y });
+    if (s.posa === 'fine') {
+      const prima = sezioni[sezioni.indexOf(s) - 1].el.getBoundingClientRect().top + scrollY;
+      const fondo = Math.max(s.su + 1, document.documentElement.scrollHeight - alta);
+      chiavi.push([Math.min(prima, s.su) - alta, lega(s.su - alta)], [s.su - alta, lega(s.su - alta), true], [fondo, lega(fondo)]);
+    } else if (s.posa === 'inizio' && l < 900) {
+      const via = Math.max(1, r.height - alta) + alta * 0.3;
+      chiavi.push([0, p[0], true], [via, lega(via)]);
+    } else chiavi.push([s.su, p[0]], [Math.max(s.su + 1, s.giu - alta), p[1]]);
   }
+  // Sui monitor grandi la finestra cresce con i suoi caratteri.
+  const f = document.querySelector('.finestra');
+  radice.style.setProperty('--zoom', Math.max(1, f.clientWidth / 960).toFixed(3));
 }
 
 function posaA(y) {
   if (y <= chiavi[0][0]) return chiavi[0][1];
   for (let i = 0; i < chiavi.length - 1; i++) {
-    const [ya, a] = chiavi[i], [yb, b] = chiavi[i + 1];
+    const [ya, a, dritto] = chiavi[i], [yb, b] = chiavi[i + 1];
     if (y > yb) continue;
     const t = (y - ya) / (yb - ya);
-    const k = morbido(t);
+    const k = dritto ? t : morbido(t);
     const v = {};
     for (const q in a) v[q] = misto(a[q], b[q], q === 'cresce' ? t : k);
     return v;
@@ -115,7 +128,7 @@ for (const s of sezioni) {
   try {
     const dentro = document.createElement('div');
     dentro.setAttribute('aria-hidden', 'true');
-    dentro.style.cssText = 'width:100%;height:100%';
+    dentro.className = 'finestra-dentro';
     const vera = f.querySelector('img');
     vera.remove();
     f.append(dentro);
@@ -145,9 +158,19 @@ function aggiorna(subito) {
   if (campo !== campoOra) radice.style.setProperty('--campo', (campoOra = campo));
 
   const inCima = sezioni.find((x) => y + 36 < x.giu) || sezioni[sezioni.length - 1];
-  testata.classList.toggle('su-scuro', inCima.scuro);
+  const fondo = inCima.opaca ? inCima.fondo : c;
+  testata.classList.toggle('su-scuro', 0.3 * fondo[0] + 0.59 * fondo[1] + 0.11 * fondo[2] < 100);
   testata.classList.toggle('coperta', inCima.opaca);
-  if (inCima.opaca) testata.style.setProperty('--fondo-testata', getComputedStyle(inCima.el).backgroundColor);
+  if (inCima.opaca) testata.style.setProperty('--fondo-testata', `rgb(${fondo.join(' ')})`);
+
+  // Il testo si dissolve prima di passare sul cervo o sotto il menu.
+  for (const q of sezioni) {
+    if (!q.testo) continue;
+    const arriva = q.posa === 'inizio' || q.posa === 'fine' ? 1 : 1 - morbido((q.su - y) / alta, 0.05, 0.28);
+    const lascia = q.posa === 'fine' ? 1 : 1 - morbido((y - Math.max(q.su, q.giu - alta)) / alta, q.posa === 'inizio' ? 0.08 : 0.02, q.posa === 'inizio' ? 0.42 : 0.2);
+    const o = Math.min(arriva, lascia).toFixed(2);
+    if (o !== q.o) q.testo.style.opacity = q.o = o;
+  }
 
   for (const q of sezioni) {
     if (!q.demo || q.giu < y - alta || q.su > y + 2 * alta) continue;
@@ -164,7 +187,7 @@ function aggiorna(subito) {
     if (p) scena.aggiorna({ ...p[1], fiato: 0 }, true);
   } else {
     // Sotto le pagine opache il cervo non si vede: non serve che respiri.
-    const coperto = sezioni.some((q) => q.opaca && q.su <= y && q.giu >= y + alta);
+    const coperto = sezioni.every((q) => q.opaca || q.giu <= y || q.su >= y + alta);
     if (!coperto) scena.aggiorna(posaA(y), subito === true);
     else if (subito || !eraCoperto) scena.aggiorna({ ...posaA(y), fiato: 0 }, subito === true);
     eraCoperto = coperto;
@@ -177,7 +200,7 @@ function rimisura(forza) {
   // Sul telefono la barra del browser cambia l'altezza di continuo: non è un ridimensionamento.
   misura();
   if (scena) scena.misura();
-  aggiorna(forza === true || innerWidth !== largoOra);
+  aggiorna(forza === true || ridotto || innerWidth !== largoOra);
   largoOra = innerWidth;
 }
 misura();
@@ -188,7 +211,10 @@ addEventListener('resize', () => rimisura());
 
 /* ---------- La scena 3D arriva dopo il testo ---------- */
 import('./scena/scena.js')
-  .then(({ creaScena }) => creaScena(tela, { quieta: ridotto }))
+  .then(({ creaScena }) => creaScena(tela, {
+    quieta: ridotto,
+    persa: (si) => { radice.classList.toggle('senza-scena', si); radice.classList.toggle('con-scena', !si); }
+  }))
   .then((s) => {
     scena = s;
     radice.classList.add('con-scena');

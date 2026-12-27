@@ -46,7 +46,7 @@ function sfumatura() {
  */
 export const CHIAVI = ['S', 'ax', 'ay', 'ya', 'gira', 'alza', 'cresce', 'notte', 'occhi', 'fiato'];
 
-export async function creaScena(tela, { quieta = false } = {}) {
+export async function creaScena(tela, { quieta = false, persa = () => {} } = {}) {
   const piccola = Math.min(innerWidth, innerHeight) < 700 || matchMedia('(pointer: coarse)').matches;
   const renderer = new THREE.WebGLRenderer({ canvas: tela, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -86,7 +86,11 @@ export async function creaScena(tela, { quieta = false } = {}) {
   const punta = { x: 0, y: 0, vx: 0, vy: 0 };
   let sporca = true, ingresso = 0, girando = 0, prima = 0, lenti = 0;
 
+  let misurata = '';
   function misura() {
+    const m = `${tela.clientWidth} ${tela.clientHeight} ${densita}`;
+    if (m === misurata) return;
+    misurata = m;
     L = tela.clientWidth; A = tela.clientHeight;
     renderer.setSize(L, A, false);
     camera.aspect = L / A;
@@ -162,6 +166,15 @@ export async function creaScena(tela, { quieta = false } = {}) {
     if (muove || e < 1 || vero.fiato > 0.02) chiama(); else prima = 0;
   }
   const chiama = () => { if (!girando && !document.hidden && !quieta) girando = requestAnimationFrame(giro); };
+  tela.addEventListener('webglcontextlost', (e) => { e.preventDefault(); persa(true); });
+  tela.addEventListener('webglcontextrestored', () => {
+    scena.environment = ambiente(renderer);
+    chiave.shadow.map?.dispose();
+    chiave.shadow.map = null;
+    persa(false);
+    sporca = true;
+    if (quieta) disegna(1.2, 1); else chiama();
+  });
   document.addEventListener('visibilitychange', () => { prima = 0; chiama(); });
   if (!quieta && matchMedia('(pointer: fine)').matches) {
     addEventListener('pointermove', (e) => { punta.x = (e.clientX / innerWidth) * 2 - 1; punta.y = (e.clientY / innerHeight) * 2 - 1; chiama(); }, { passive: true });

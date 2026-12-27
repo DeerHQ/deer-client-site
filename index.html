@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Deer Client, il client per database che mancava</title>
-  <meta name="description" content="Deer Client è un'app desktop open source per lavorare con i database: scrivi SQL, esplori e modifichi i dati, segui le relazioni e lavori in produzione con le conferme giuste. Per macOS, Windows e Linux.">
+  <meta name="description" content="Deer Client è un'app desktop open source per lavorare con i database: scrivi SQL, esplori e modifichi i dati, segui le relazioni, e in produzione ti chiede conferma prima di modificare. Per macOS, Windows e Linux.">
   <meta name="theme-color" content="#ff6600">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Deer Client, il client per database che mancava">
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="stile.css">
   <link rel="stylesheet" href="demo.css">
   <script>document.documentElement.classList.add('js')</script>
-  <script type="module" src="assets/js/sito.js"></script>
+  <script type="module" src="assets/js/sito.js" onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
   <a class="salta" href="#contenuto">Vai al contenuto</a>
@@ -51,7 +51,7 @@
       <img class="cervo-fermo" src="assets/img/cervo.webp" width="900" height="1000" alt="" loading="lazy">
       <div class="inizio-testo">
         <h1 id="t-inizio">Il client<br>per database<br>che mancava.</h1>
-        <p class="grande">Deer Client è l'app desktop per lavorare con i tuoi database. Scrivi SQL, esplori e correggi i dati, segui le relazioni, e in produzione non fai danni per distrazione.</p>
+        <p class="grande">Deer Client è l'app desktop per lavorare con i tuoi database. Scrivi SQL, esplori e correggi i dati, segui le relazioni. E in produzione ti chiede conferma prima di modificare.</p>
         <p class="azioni">
           <a class="tasto" href="#che-cosa-fa">Guarda che cosa fa</a>
           <a class="tasto tasto-vuoto" href="https://github.com/DeerHQ/deer-client">Apri il codice su GitHub</a>
@@ -82,7 +82,7 @@
         <div class="fermo">
           <div class="capitolo-testo">
             <h2 id="t-esplora">Correggi i dati dove li leggi.</h2>
-            <p>Filtri partendo da una cella e cambi i valori sul posto. Puoi vedere l'SQL prima di salvare, e le modifiche partono in una transazione.</p>
+            <p>Filtri partendo da una cella e cambi i valori sul posto. Puoi vedere l'SQL prima di salvare, e se il database lo permette le modifiche partono in una transazione sola.</p>
           </div>
           <div class="finestra" role="img" aria-label="Nella tabella orders si filtra dal menu di una cella, si cambia un valore, si guarda l'SQL che verrà eseguito e si salva."><img src="assets/img/esplora.webp" width="1400" height="871" loading="lazy" alt=""></div>
         </div>
@@ -92,7 +92,7 @@
         <div class="fermo">
           <div class="capitolo-testo">
             <h2 id="t-segui">Da una riga, tutte quelle collegate.</h2>
-            <p>Scegli una cliente e vedi i suoi 82 ordini. Se nel database manca una chiave esterna, la aggiungi solo nel client, senza toccare lo schema.</p>
+            <p>Scegli una cliente e vedi tutti i suoi ordini: qui sono 82. Se nel database manca una chiave esterna, la aggiungi solo nel client, senza toccare lo schema.</p>
           </div>
           <div class="finestra" role="img" aria-label="Nella tabella customers si sceglie Ada Moreau: il pannello Riferimenti elenca i suoi 82 ordini, e da lì si apre la riga collegata."><img src="assets/img/segui.webp" width="1400" height="871" loading="lazy" alt=""></div>
         </div>
@@ -112,7 +112,7 @@
         <div class="fermo">
           <div class="capitolo-testo">
             <h2 id="t-proteggi">In produzione, prima ti chiede.</h2>
-            <p>Una connessione PROD è rossa e chiede conferma a ogni modifica. Per DROP, TRUNCATE e DELETE senza WHERE la chiede su tutte le connessioni.</p>
+            <p>Una connessione PROD è rossa e chiede conferma a ogni modifica. DROP, TRUNCATE, e DELETE o UPDATE senza WHERE la chiedono in ogni ambiente.</p>
           </div>
           <div class="finestra" role="img" aria-label="Su una connessione PROD, con la striscia rossa, si esegue una DELETE senza WHERE: il client chiede conferma, si annulla, e nessuna riga cambia."><img src="assets/img/proteggi.webp" width="1400" height="871" loading="lazy" alt=""></div>
         </div>
@@ -122,7 +122,7 @@
         <div class="fermo">
           <div class="capitolo-testo">
             <h2 id="t-chiedi">L'AI propone. Esegui tu.</h2>
-            <p>È spenta finché non la configuri, anche con un modello sul tuo computer. L'SQL che scrive non parte mai da solo.</p>
+            <p>È spenta finché non la configuri, e può usare un modello sul tuo computer. L'SQL che scrive non parte mai da solo.</p>
           </div>
           <div class="finestra" role="img" aria-label="Una query fallisce per una colonna scritta male; «Correggi con l'AI» propone la correzione come differenza da accettare o rifiutare, e l'utente la esegue."><img src="assets/img/chiedi.webp" width="1400" height="871" loading="lazy" alt=""></div>
         </div>
@@ -149,7 +149,7 @@
         <h2 id="t-veloce">Fatto per non farti aspettare.</h2>
         <dl class="ritmo">
           <div><dt>L'albero delle tabelle ha la sua connessione.</dt><dd>Continui a esplorare lo schema anche mentre una query lunga sta girando.</dd></div>
-          <div><dt>I risultati arrivano a pagine.</dt><dd>Vedi subito le prime 200 righe. Le altre si caricano da sole mentre scorri.</dd></div>
+          <div><dt>I risultati arrivano a pagine.</dt><dd>Vedi subito le prime 200 righe. Le altre si caricano mentre scorri, fino al limite di memoria che scegli.</dd></div>
           <div><dt>L'export non riempie la memoria.</dt><dd>L'intera query va su disco una riga alla volta, con l'avanzamento e il tasto per annullare.</dd></div>
           <div><dt>Riprendi da dove eri.</dt><dd>Editor aperti, finestra e cronologia tornano al riavvio. Con due colpi di Maiusc cerchi ovunque.</dd></div>
         </dl>
@@ -163,9 +163,9 @@
           <section><h3>Capire i dati</h3><ul><li>Grafici e tabelle pivot accanto ai risultati</li><li>Dashboard costruite con le tue query</li><li>Notebook con SQL, testo e grafici</li><li>File CSV, Parquet, JSON ed Excel interrogati come tabelle</li></ul></section>
           <section><h3>Capire le query</h3><ul><li>Piano di esecuzione ad albero, e confronto fra due piani</li><li>Costruttore visuale, con i join presi dalle chiavi</li><li>Consigli sugli indici, per PostgreSQL</li><li>Più cursori, frammenti e i comandi principali di Vim</li></ul></section>
           <section><h3>Spostare i dati</h3><ul><li>Export in CSV, Excel, JSON, SQL, Markdown e altri formati</li><li>Import da CSV, Excel e JSON con le colonne da abbinare</li><li>Copia di tabelle da un database a un altro</li><li>Copia anonimizzata per lo sviluppo</li></ul></section>
-          <section><h3>Amministrare</h3><ul><li>Sessioni attive e lock</li><li>Utenti, ruoli e privilegi</li><li>Backup e ripristino per PostgreSQL, MySQL e MariaDB</li><li>Confronto dei dati, con lo script per allinearli</li></ul></section>
+          <section><h3>Amministrare</h3><ul><li>Sessioni attive e lock</li><li>Utenti, ruoli e privilegi</li><li>Backup e ripristino per PostgreSQL, MySQL e MariaDB, con i loro strumenti installati</li><li>Confronto dei dati, con lo script per allinearli</li></ul></section>
           <section><h3>Provare senza rischi</h3><ul><li>Simulazione: esegui su dati inventati da un modello locale, il database non viene toccato</li><li>Transazioni manuali, con l'elenco di ciò che è in sospeso</li><li>Connessioni in sola lettura</li></ul></section>
-          <section><h3>Collegarsi e automatizzare</h3><ul><li>Tunnel SSH, proxy e SSL</li><li>Connessioni importate da DBeaver, DataGrip e pgAdmin</li><li>Query pianificate e riga di comando</li><li>Server MCP locale in sola lettura per i tuoi agenti</li></ul></section>
+          <section><h3>Collegarsi e automatizzare</h3><ul><li>Tunnel SSH, proxy e SSL</li><li>Connessioni importate da DBeaver, DataGrip e pgAdmin, senza password</li><li>Query pianificate, ad app aperta o come job del sistema, e riga di comando</li><li>Server MCP locale in sola lettura per i tuoi agenti</li></ul></section>
         </div>
         <p class="nota">Alcune funzioni dipendono dal database a cui ti colleghi.</p>
       </div>
@@ -174,17 +174,17 @@
     <section class="foglio carta" id="database" data-posa="fuori" data-campo="#ff6600" aria-labelledby="t-database">
       <div class="colonna">
         <h2 id="t-database">I database con cui lavori.</h2>
-        <p class="grande">Un driver incluso è già nell'app. Gli altri si scaricano la prima volta, dopo che hai accettato la loro licenza.</p>
+        <p class="grande">Alcuni driver sono già nell'app. Gli altri si scaricano la prima volta, dopo che hai accettato la loro licenza.</p>
         <table class="motori">
           <thead><tr><th scope="col">Database</th><th scope="col">Driver</th><th scope="col">Provato su</th></tr></thead>
           <tbody>
             <tr><th scope="row">PostgreSQL</th><td>incluso</td><td>server veri, dalla 13 alla 17</td></tr>
             <tr><th scope="row">SQLite, H2</th><td>incluso</td><td>file veri</td></tr>
-            <tr><th scope="row">CockroachDB</th><td>incluso</td><td>un server vero</td></tr>
+            <tr><th scope="row">CockroachDB</th><td>incluso</td><td>un server vero, senza le funzioni di amministrazione</td></tr>
             <tr><th scope="row">MySQL, MariaDB, SQL Server, Oracle</th><td>da scaricare</td><td>server veri</td></tr>
             <tr><th scope="row">DuckDB</th><td>da scaricare</td><td>file veri; non sui Mac con Intel</td></tr>
             <tr><th scope="row">ClickHouse, Trino</th><td>da scaricare</td><td>server veri, con meno funzioni</td></tr>
-            <tr><th scope="row">MongoDB, Redis</th><td>incluso</td><td>per ora solo su server simulati</td></tr>
+            <tr><th scope="row">MongoDB, Redis</th><td>incluso</td><td>per ora solo su server simulati; hanno una scheda propria, senza SQL</td></tr>
             <tr><th scope="row">Snowflake</th><td>da scaricare</td><td>non ancora su un server vero</td></tr>
             <tr><th scope="row">Ogni altro database JDBC</th><td>il tuo file JAR</td><td>dipende dal driver</td></tr>
           </tbody>
@@ -194,10 +194,11 @@
 
     <section class="riserbo" id="riservatezza" data-posa="riserbo" data-campo="#ff6600" aria-labelledby="t-riserbo">
       <div class="colonna">
-        <h2 id="t-riserbo">Quello che apri resta fra te e il database.</h2>
+        <h2 id="t-riserbo">I tuoi dati non passano da noi.</h2>
         <ul class="promesse">
           <li><strong>Nessuna telemetria.</strong> Deer Client non manda statistiche e non ha servizi propri da contattare.</li>
           <li><strong>Le password stanno nel sistema.</strong> Portachiavi su macOS, Gestione credenziali su Windows, Secret Service su Linux.</li>
+          <li><strong>Decidi tu che cosa parte.</strong> Un servizio AI esterno riceve solo ciò che gli mandi. Cronologia, editor e ultimi risultati restano sul tuo computer.</li>
           <li><strong>Il codice è aperto.</strong> Licenza Apache 2.0: puoi leggerlo, compilarlo e cambiarlo.</li>
         </ul>
       </div>
@@ -222,6 +223,7 @@ cd deer-client
 
   <footer class="piede">
     <p>Deer Client, licenza Apache 2.0. I nomi dei database e dei sistemi sono marchi dei rispettivi proprietari.</p>
+    <nav aria-label="Collegamenti"><a href="#che-cosa-fa">Che cosa fa</a><a href="#database">Database</a><a href="#riservatezza">Riservatezza</a><a href="https://github.com/DeerHQ/deer-client">GitHub</a></nav>
   </footer>
 </body>
 </html>
