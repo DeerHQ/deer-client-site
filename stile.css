@@ -1,0 +1,160 @@
+/* Deer Client. Un campo di colore che va dall'arancio del marchio alla notte,
+   il cervo dietro, le finestre del client davanti. */
+@font-face { font-family: 'Mona Sans Variable'; src: url(assets/font/mona-sans.woff2) format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono Variable'; src: url(assets/font/jetbrains-mono.woff2) format('woff2'); font-weight: 100 800; font-display: swap; }
+
+:root {
+  --arancio: #ff6600;
+  --inchiostro: #1c0f08;
+  --avorio: #f2f1ee;
+  --notte: #0a0b12;
+  --campo: var(--arancio);
+  --lato: clamp(20px, 4vw, 64px);
+  --testata: 72px;
+  --vh: 1vh;
+}
+@supports (height: 1svh) { :root { --vh: 1svh; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--campo); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; color: var(--inchiostro); font: 400 1.0625rem/1.55 'Mona Sans Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, dl, dd, pre, table { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; }
+img, video { display: block; max-width: 100%; height: auto; }
+h1, h2 { font-stretch: 75%; font-weight: 850; line-height: .92; letter-spacing: -.022em; text-wrap: balance; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+.simboli { position: absolute; width: 0; height: 0; }
+.grande { font-size: clamp(1.125rem, .95rem + .6vw, 1.4rem); line-height: 1.45; font-weight: 480; text-wrap: pretty; }
+.nota { font-size: .9375rem; line-height: 1.5; font-weight: 500; text-wrap: pretty; }
+.chiaro, .notte { color: var(--avorio); }
+.salta { position: fixed; left: 16px; top: -80px; z-index: 20; padding: 12px 18px; background: var(--inchiostro); color: var(--avorio); }
+.salta:focus { top: 16px; }
+
+#scena { position: fixed; inset: 0; width: 100%; height: calc(100 * var(--vh)); z-index: 0; pointer-events: none; opacity: 0; transition: opacity .25s; }
+.con-scena #scena { opacity: 1; }
+main, .piede { position: relative; z-index: 1; }
+
+/* Testata */
+.testata { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--testata); padding: 0 var(--lato); display: flex; align-items: center; justify-content: space-between; color: var(--inchiostro); transition: color .25s; pointer-events: none; }
+.testata > * { pointer-events: auto; }
+.testata.su-scuro { color: var(--avorio); }
+.testata.coperta { background: var(--fondo-testata, transparent); }
+.marca { --pelo: currentColor; display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 750; font-size: 1.1875rem; letter-spacing: -.015em; }
+.marca svg { width: 26px; height: 42px; }
+.pelo { fill: var(--pelo, var(--arancio)); }
+.testata nav { display: flex; gap: clamp(16px, 2.4vw, 36px); }
+.testata nav a { text-decoration: none; font-weight: 600; font-size: .9688rem; padding: 12px 0; }
+.testata nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+/* Tasti */
+.azioni { display: flex; flex-wrap: wrap; gap: 12px; }
+.tasto { display: inline-block; padding: 15px 24px; border-radius: 10px; border: 2px solid var(--inchiostro); background: var(--inchiostro); color: var(--avorio); font-weight: 650; text-decoration: none; line-height: 1.2; }
+.tasto:hover { background: #000; border-color: #000; }
+.tasto-vuoto { background: transparent; color: var(--inchiostro); }
+.tasto-vuoto:hover { background: var(--inchiostro); border-color: var(--inchiostro); color: var(--avorio); }
+
+/* Inizio */
+.inizio, .fine { min-height: calc(100 * var(--vh)); padding: calc(var(--testata) + 16px) var(--lato) 40px; display: grid; grid-template-columns: 1fr minmax(0, min(46vw, 760px)); align-items: center; }
+.inizio-testo, .fine-testo { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(18px, 2.6vh, 30px); }
+h1 { font-size: clamp(3.4rem, min(8.6vw, 17vh), 9.6rem); line-height: .84; font-weight: 900; letter-spacing: -.03em; }
+.inizio .grande { max-width: 34em; }
+.inizio .nota { max-width: 32em; }
+
+/* La svolta: il cervo si gira */
+.svolta { height: calc(170 * var(--vh)); padding: 0 var(--lato); }
+.svolta-testo { position: sticky; top: calc(var(--testata) + 3 * var(--vh)); display: grid; justify-items: center; gap: 20px; text-align: center; padding-bottom: calc(58 * var(--vh)); }
+.svolta h2 { font-size: clamp(2.6rem, min(6.4vw, 11vh), 6.6rem); max-width: 13em; }
+.svolta .grande { max-width: 36em; text-wrap: balance; }
+
+/* I capitoli: la finestra sta fra le corna */
+.capitolo { height: calc(230 * var(--vh)); }
+.fermo { position: sticky; top: 0; height: calc(100 * var(--vh)); overflow: clip; }
+.capitolo .fermo { padding: calc(var(--testata) + 1.2 * var(--vh)) var(--lato) 0; display: flex; flex-direction: column; align-items: center; gap: calc(2.4 * var(--vh)); }
+.capitolo-testo { width: min(100%, 41rem); text-align: center; display: grid; gap: 10px; }
+.capitolo h2 { font-size: clamp(2.1rem, min(3.9vw, 6.4vh), 3.9rem); }
+.capitolo p { font-size: clamp(1rem, .9rem + .25vw, 1.1875rem); line-height: 1.42; font-weight: 500; text-wrap: balance; }
+.finestra { flex: none; width: min(62vw, calc(94 * var(--vh)), 1000px); height: calc(53 * var(--vh)); border-radius: 12px; overflow: hidden; background: #141518; color: #e4e5e9; text-align: left; box-shadow: 0 2px 6px rgb(20 4 0 / .35), 0 34px 70px -18px rgb(20 4 0 / .6); }
+.finestra > img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+
+/* Lo sguardo */
+.sguardo { height: calc(240 * var(--vh)); }
+.sguardo h2 { position: absolute; left: 50%; top: calc(13 * var(--vh)); translate: -50% 0; width: min(88vw, calc(60 * var(--vh))); text-align: center; font-size: clamp(2.8rem, min(12vw, 10.4vh), 7.4rem); line-height: .86; font-weight: 900; }
+
+/* Pagine da leggere */
+.foglio { padding: clamp(80px, 13vh, 150px) var(--lato); }
+.carta { background: var(--avorio); }
+.notte { background: var(--notte); }
+.carta + .carta { padding-top: 0; }
+.colonna { width: min(100%, 1180px); margin: 0 auto; }
+.foglio h2, .riserbo h2, .fine h2 { font-size: clamp(2.6rem, 6vw, 5.4rem); }
+.foglio .grande { max-width: 38em; margin-top: 22px; }
+.foglio video { width: 100%; margin: 40px 0 16px; border-radius: 12px; background: #141518; aspect-ratio: 16 / 9; }
+
+.ritmo { margin-top: clamp(36px, 6vh, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: clamp(32px, 5vh, 56px) clamp(32px, 6vw, 96px); }
+.ritmo dt { font-weight: 750; font-size: clamp(1.375rem, 1.1rem + .9vw, 1.875rem); line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
+.ritmo dd { margin-top: 10px; max-width: 32em; font-size: 1.125rem; }
+
+.mestieri { margin: clamp(36px, 6vh, 64px) 0 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 48px clamp(28px, 4vw, 64px); }
+.mestieri h3 { font-size: 1.375rem; font-weight: 750; letter-spacing: -.01em; line-height: 1.2; color: #b83a00; }
+.mestieri li { margin-top: 12px; line-height: 1.4; text-wrap: pretty; }
+
+.motori { width: 100%; margin-top: 44px; border-collapse: collapse; text-align: left; }
+.motori th, .motori td { padding: 16px 24px 16px 0; border-top: 1px solid rgb(28 15 8 / .2); vertical-align: baseline; }
+.motori thead th { border: 0; font-weight: 550; font-size: .9375rem; padding-block: 8px; }
+.motori tbody th { font-weight: 750; font-size: clamp(1.125rem, 1rem + .5vw, 1.5rem); letter-spacing: -.01em; line-height: 1.2; }
+
+.riserbo { padding: clamp(80px, 14vh, 160px) var(--lato) 6vh; }
+.promesse { margin-top: clamp(36px, 6vh, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px clamp(28px, 5vw, 72px); font-size: 1.125rem; }
+.promesse strong { display: block; font-size: 1.375rem; font-weight: 750; line-height: 1.2; margin-bottom: 8px; }
+
+/* Fine */
+.fine { min-height: calc(112 * var(--vh)); }
+.comandi { position: relative; border-radius: 10px; background: var(--inchiostro); color: var(--avorio); }
+.comandi pre { overflow-x: auto; padding: 20px 96px 20px 22px; font: 500 .9375rem/1.7 'JetBrains Mono Variable', monospace; }
+.comandi button { position: absolute; right: 10px; top: 10px; padding: 10px 14px; border: 0; border-radius: 6px; background: #3a2417; color: var(--avorio); font: 600 .875rem 'Mona Sans Variable', sans-serif; cursor: pointer; }
+.comandi button:hover { background: #57351f; }
+.piede { background: var(--inchiostro); color: var(--avorio); padding: 32px var(--lato); font-size: .9375rem; }
+
+/* Senza la scena 3D restano le immagini del cervo */
+.cervo-fermo { display: none; grid-column: 1; grid-row: 1; width: min(44vw, 80vh); justify-self: center; }
+html:not(.js) .cervo-fermo, .senza-scena .cervo-fermo { display: block; }
+
+@media (max-width: 899px) {
+  :root { --testata: 60px; }
+  .testata nav a:not(:first-child):not(:last-child) { display: none; }
+  .inizio, .fine { grid-template-columns: minmax(0, 1fr); align-items: end; padding-bottom: 28px; }
+  .inizio-testo, .fine-testo { grid-column: 1; }
+  .inizio-testo { gap: 16px; }
+  .inizio { min-height: 0; padding-top: calc(47 * var(--vh)); }
+  h1 { font-size: clamp(3.1rem, 15.4vw, 6.5rem); }
+  .cervo-fermo { grid-row: auto; width: min(64vw, 40vh); }
+  .fine { padding-top: calc(60 * var(--vh)); }
+  .comandi pre { padding: 58px 18px 18px; font-size: .875rem; }
+  .svolta-testo { padding-bottom: calc(48 * var(--vh)); }
+  .capitolo { height: calc(200 * var(--vh)); }
+  .capitolo .fermo { padding-top: calc(var(--testata) + 4px); padding-inline: 14px; gap: 14px; }
+  .capitolo-testo { gap: 8px; padding-inline: 4px; }
+  .finestra { width: min(100%, 680px); height: calc(43 * var(--vh)); }
+  .motori, .motori tbody, .motori tr, .motori td, .motori tbody th { display: block; }
+  .motori thead { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden; }
+  .motori tr { padding: 16px 0; border-top: 1px solid rgb(28 15 8 / .2); }
+  .motori th, .motori td { border: 0; padding: 2px 0; }
+  .motori td:nth-child(2)::before { content: 'Driver: '; }
+  .motori td:nth-child(3)::before { content: 'Provato su: '; }
+}
+
+/* Schermi larghi ma bassi: il testo cede spazio alla finestra */
+@media (min-width: 900px) and (max-height: 640px) {
+  .capitolo h2 { font-size: 2rem; }
+  .capitolo p { font-size: .9375rem; }
+  .finestra { height: calc(50 * var(--vh)); width: min(62vw, calc(104 * var(--vh))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .svolta, .capitolo, .sguardo { height: auto; }
+  .svolta-testo, .fermo { position: relative; top: 0; }
+  .svolta { padding-top: 60px; }
+  #scena, .testata { transition: none; }
+}
