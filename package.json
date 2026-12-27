@@ -1,0 +1,15 @@
+{
+  "name": "deer-client-site",
+  "private": true,
+  "description": "Il sito di Deer Client. Il JavaScript si costruisce da src/ in assets/js/sito.js.",
+  "scripts": {
+    "build": "esbuild src/sito.js --bundle --minify --format=esm --splitting --chunk-names=[name] --target=es2022 --outdir=assets/js",
+    "watch": "esbuild src/sito.js --bundle --format=esm --splitting --chunk-names=[name] --target=es2022 --sourcemap --outdir=assets/js --watch"
+  },
+  "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/mona-sans": "^6.0.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
