@@ -26,6 +26,8 @@ Opening `index.html` as a file does not work, because the page uses JavaScript m
 
 After a change in `src/`, run `npm install` once, then `npm run build`, and commit `assets/js/`.
 
+GitHub Pages lets browsers keep files for 10 minutes. After a change in `stile.css` or `demo.css`, raise the `?v=` number in their links in the three pages, so that no one gets the new page with the old style.
+
 The deer comes from the official logo (`docs/assets/mark-dark.svg` in deer-client): seen from the side, the model matches it.
 
 ## Languages
