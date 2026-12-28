@@ -1,5 +1,6 @@
 /* Scrivere una query: completamento, errore prima di eseguire, risultati. */
 import { barraEditor, classe, editor, fase, finestra, fra, griglia, icona, mostra, navigatore, pallino, pezzi, puntatore, reale, scheda, scrittura, testo } from './base.js';
+import { tr } from '../lingua.js';
 
 const INIZIO = 'SELECT c.name, c.cty,\n  COUNT(*) AS orders,\n  ROUND(SUM(o.amount), 2) AS total\n';
 const RIGHE = [
@@ -19,12 +20,12 @@ export default function scrivi(contenitore) {
     corpo: `${barraEditor()}
       <div class="d-editor" data-r="editor">
         <div class="d-completa" data-r="completa">${PROPOSTE.map(([n, t]) => `<div><b>C</b><span>${n}</span><small>${t} · orders</small></div>`).join('')}</div>
-        <div class="d-nota" data-r="nota">La colonna cty non c'è in customers</div>
+        <div class="d-nota" data-r="nota">${tr("La colonna cty non c'è in customers")}</div>
       </div>
       <div class="d-problemi"><span data-r="problemi"></span></div>
       <div class="d-risultati"><div data-r="griglia"></div>
-        <div class="d-attesa" data-r="attesa"><span>${icona('tabella', 'link')}</span><strong>Ancora nessun risultato</strong><p>Esegui una query per vedere i risultati</p></div></div>
-      <div class="d-piede"><span data-r="piede"><strong>10 righe</strong> · 4 ms</span></div>`,
+        <div class="d-attesa" data-r="attesa"><span>${icona('tabella', 'link')}</span><strong>${tr('Ancora nessun risultato')}</strong><p>${tr('Esegui una query per vedere i risultati')}</p></div></div>
+      <div class="d-piede"><span data-r="piede"><strong>${tr('10 righe')}</strong> · 4 ms</span></div>`,
   });
   const radice = contenitore.firstElementChild;
   const r = pezzi(radice);
@@ -60,7 +61,7 @@ export default function scrivi(contenitore) {
       const scelta = p < 0.18 ? 0 : p < 0.205 ? 1 : 2;
       voci.forEach((v, i) => classe(v, 'd-scelto', i === scelta));
       mostra(r.nota, fra(p, 0.342, 0.47));
-      testo(r.problemi, guasta ? '1 errore, 0 avvisi' : '');
+      testo(r.problemi, guasta ? tr('1 errore, 0 avvisi') : '');
       classe(r.esegui, 'd-premuto', fra(p, 0.592, 0.622));
       const arrivate = Math.ceil(fase(p, 0.63, 0.8) * 10);
       mostra(r.attesa, p < 0.63);

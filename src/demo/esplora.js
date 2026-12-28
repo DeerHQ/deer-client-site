@@ -1,5 +1,6 @@
 /* Esplorare una tabella: filtro dalla cella, modifica, SQL in vista, salvataggio. */
 import { ancora, classe, finestra, fra, griglia, icona, interno, mostra, navigatore, pallino, pezzi, puntatore, reale, scheda, testo } from './base.js';
+import { tr } from '../lingua.js';
 
 const ordine = ([id, cliente, stato, importo, creato], i) => [i + 1, id, cliente, stato, reale(importo), `2026-01-${creato}`];
 const TUTTE = [
@@ -25,14 +26,14 @@ export default function esplora(contenitore) {
     cls: 'd-esplora',
     schede: scheda({ nome: 'orders', segno: icona('tabella'), stato: 'd-attiva' }),
     nav: navigatore({ tabella: 'orders' }),
-    corpo: `<div class="d-barra d-dove"><label>WHERE</label><span class="d-campo" data-r="dove"><span class="d-vuoto">WHERE …</span><code data-r="condizione"><span class="d-q">"status"</span> = <span class="d-s">'pending'</span></code></span><label class="d-largo">ORDER BY</label><span class="d-campo d-largo d-corto"><span class="d-vuoto">ORDER BY …</span></span><span class="d-voce d-medio">${icona('filtro', 'icon')}Applica</span></div>
-      <div class="d-barra"><span class="d-bott d-acc" data-r="salva">${icona('salva', 'bianco')}Salva</span><span class="d-tasto" data-r="annulla">${icona('indietro')}</span><span class="d-tasto" data-r="sql">${icona('codice', 'icon')}</span><span class="d-grigio">Chiave: id</span></div>
+    corpo: `<div class="d-barra d-dove"><label>WHERE</label><span class="d-campo" data-r="dove"><span class="d-vuoto">WHERE …</span><code data-r="condizione"><span class="d-q">"status"</span> = <span class="d-s">'pending'</span></code></span><label class="d-largo">ORDER BY</label><span class="d-campo d-largo d-corto"><span class="d-vuoto">ORDER BY …</span></span><span class="d-voce d-medio">${icona('filtro', 'icon')}${tr('Applica')}</span></div>
+      <div class="d-barra"><span class="d-bott d-acc" data-r="salva">${icona('salva', 'bianco')}${tr('Salva')}</span><span class="d-tasto" data-r="annulla">${icona('indietro')}</span><span class="d-tasto" data-r="sql">${icona('codice', 'icon')}</span><span class="d-grigio">${tr('Chiave: id')}</span></div>
       <div class="d-risultati"><div data-r="griglia"></div></div>
-      <div class="d-piede"><span class="d-su"><strong>200 righe</strong><span data-r="piede"></span></span></div>`,
-    extra: `<div class="d-menu" data-r="menu">${voce('Copia')}${voce('Copia con intestazione')}<hr>${voce('Filtra', { ico: 'filtro', freccia: true, r: 'filtra' })}${voce('Genera SQL', { freccia: true })}<hr>${voce('Imposta NULL')}${voce('Duplica riga')}${voce('Elimina riga')}</div>
+      <div class="d-piede"><span class="d-su"><strong>${tr('200 righe')}</strong><span data-r="piede"></span></span></div>`,
+    extra: `<div class="d-menu" data-r="menu">${voce(tr('Copia'))}${voce(tr('Copia con intestazione'))}<hr>${voce(tr('Filtra'), { ico: 'filtro', freccia: true, r: 'filtra' })}${voce(tr('Genera SQL'), { freccia: true })}<hr>${voce(tr('Imposta NULL'))}${voce(tr('Duplica riga'))}${voce(tr('Elimina riga'))}</div>
       <div class="d-menu d-codice" data-r="sotto">${voce("status = 'pending'", { r: 'uguale' })}${voce("status <> 'pending'".replace('<>', '&lt;&gt;'))}${voce("status > 'pending'".replace('>', '&gt;'))}${voce("status < 'pending'".replace('<', '&lt;'))}${voce('status IS NULL')}${voce("status LIKE '%pending%'")}</div>
-      <div class="d-dialogo d-d-sql" data-r="dialogo"><header>Mostra SQL</header><section><p>Le istruzioni che il salvataggio eseguirà su orders</p><pre><span class="d-k">UPDATE</span> <span class="d-q">"orders"</span> <span class="d-k">SET</span> <span class="d-q">"amount"</span> = <span class="d-n">42.0</span> <span class="d-k">WHERE</span> <span class="d-q">"id"</span> = <span class="d-n">3</span>;</pre></section><footer><span class="d-bott">Apri nell'editor SQL</span><span class="d-bott" data-r="chiudi">Chiudi</span></footer></div>
-      <div class="d-toast" data-r="toast"><strong>Modifiche salvate</strong><span>1 riga modificata.</span></div>`,
+      <div class="d-dialogo d-d-sql" data-r="dialogo"><header>${tr('Mostra SQL')}</header><section><p>${tr('Le istruzioni che il salvataggio eseguirà su orders')}</p><pre><span class="d-k">UPDATE</span> <span class="d-q">"orders"</span> <span class="d-k">SET</span> <span class="d-q">"amount"</span> = <span class="d-n">42.0</span> <span class="d-k">WHERE</span> <span class="d-q">"id"</span> = <span class="d-n">3</span>;</pre></section><footer><span class="d-bott">${tr("Apri nell'editor SQL")}</span><span class="d-bott" data-r="chiudi">${tr('Chiudi')}</span></footer></div>
+      <div class="d-toast" data-r="toast"><strong>${tr('Modifiche salvate')}</strong><span>${tr('1 riga modificata.')}</span></div>`,
   });
   const radice = contenitore.firstElementChild;
   const r = pezzi(radice);
@@ -85,7 +86,7 @@ export default function esplora(contenitore) {
       classe(r.sql, 'd-premuto', fra(p, 0.537, 0.567));
       mostra(r.dialogo, fra(p, 0.55, 0.725));
       classe(r.chiudi, 'd-premuto', fra(p, 0.712, 0.742));
-      testo(r.piede, ` · ${filtrata ? 1 : 3} ms · altre disponibili${filtrata ? ' · filtri: 1' : ''}${cambiata ? ' · 1 modifica' : ''}`);
+      testo(r.piede, ` · ${filtrata ? 1 : 3} ms · ${tr('altre disponibili')}${filtrata ? ` · ${tr('filtri: 1')}` : ''}${cambiata ? ` · ${tr('1 modifica')}` : ''}`);
       mostra(r.toast, p >= 0.82);
       topo.avanza(p);
     },

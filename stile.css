@@ -47,6 +47,12 @@ main, .piede { position: relative; z-index: 1; }
 .testata nav { display: flex; gap: clamp(16px, 2.4vw, 36px); }
 .testata nav a { text-decoration: none; font-weight: 600; font-size: .9688rem; padding: 12px 0; }
 .testata nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.testata nav:first-of-type { margin-left: auto; }
+/* Il selettore di lingua: la lingua della pagina è sottolineata. */
+.lingue { margin-left: clamp(20px, 3vw, 44px); gap: 2px !important; font-size: .875rem; letter-spacing: .04em; }
+.lingue a { padding: 12px 6px !important; border-radius: 6px; text-transform: uppercase; opacity: .72; }
+.lingue a:hover { opacity: 1; }
+.lingue a[aria-current] { opacity: 1; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 
 /* Tasti */
 .azioni { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -133,7 +139,10 @@ html:not(.js) .cervo-fermo, .senza-scena .cervo-fermo { display: block; }
 
 @media (max-width: 899px) {
   :root { --testata: 60px; }
-  .testata nav a:not(:first-child):not(:last-child) { display: none; }
+  .testata nav:not(.lingue) a:not(:first-child):not(:last-child) { display: none; }
+  .lingue { margin-left: 10px; }
+  .marca, .testata nav a { white-space: nowrap; }
+  .testata { gap: 16px; }
   .inizio, .fine { grid-template-columns: minmax(0, 1fr); align-items: end; padding-bottom: 28px; }
   .inizio-testo, .fine-testo { grid-column: 1; }
   .inizio-testo { gap: 16px; }
@@ -153,6 +162,14 @@ html:not(.js) .cervo-fermo, .senza-scena .cervo-fermo { display: block; }
   .motori th, .motori td { border: 0; padding: 2px 0; }
   .motori td:nth-child(2)::before { content: 'Driver: '; }
   .motori td:nth-child(3)::before { content: 'Provato su: '; }
+  :lang(en) .motori td:nth-child(3)::before { content: 'Tested on: '; }
+  :lang(fr) .motori td:nth-child(2)::before { content: 'Pilote : '; }
+  :lang(fr) .motori td:nth-child(3)::before { content: 'Testé sur : '; }
+}
+
+/* Sui telefoni stretti il selettore di lingua prende il posto del primo link. */
+@media (max-width: 559px) {
+  .testata nav:not(.lingue) a:first-child { display: none; }
 }
 
 /* Schermi larghi ma bassi: il testo cede spazio alla finestra */

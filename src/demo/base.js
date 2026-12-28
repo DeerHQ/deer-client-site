@@ -1,4 +1,5 @@
 /* Attrezzi comuni alle demo: tempo, aggiornamenti economici, misure e pezzi dell'app. */
+import { tr } from '../lingua.js';
 
 /** Quanto è avanti p nel tratto da a a b, fra 0 e 1. */
 export const fase = (p, a, b) => (p <= a ? 0 : p >= b ? 1 : (p - a) / (b - a));
@@ -96,7 +97,7 @@ const connessione = (nome, amb, scelta, aperta) =>
 export function navigatore({ scelta = 'DEV', tabella = '' } = {}) {
   const tabelle = ['categories', 'customers', 'order_items', 'orders', 'products']
     .map((t) => `<div class="d-nodo d-n3${t === tabella ? ' d-scelto' : ''}">${icona('destra', 'muted')}${icona('tabella')}<span>${t}</span></div>`).join('');
-  const albero = `<div class="d-nodo d-n2">${icona('giu', 'muted')}${icona('cartella')}<span>Tabelle (5)</span></div>${tabelle}`;
+  const albero = `<div class="d-nodo d-n2">${icona('giu', 'muted')}${icona('cartella')}<span>${tr('Tabelle (5)')}</span></div>${tabelle}`;
   const dentro = [['Shop (local)', 'DEV'], ['Shop (production)', 'PROD'], ['Shop (staging)', 'UAT']]
     .map(([n, a]) => connessione(n, a, a === scelta && !tabella, a === scelta) + (a === scelta ? albero : '')).join('');
   return `<div class="d-nav"><div class="d-nodo d-n0">${icona('giu', 'muted')}${icona('cartella')}<span>Coffee shop</span><small class="d-conta">3</small></div>${dentro}</div>`;
@@ -104,7 +105,7 @@ export function navigatore({ scelta = 'DEV', tabella = '' } = {}) {
 
 /** La barra dell'editor SQL: connessione, ambiente, Esegui. */
 export const barraEditor = ({ nome = 'Shop (local)', amb = 'DEV' } = {}) =>
-  `<div class="d-barra d-b-editor"><span class="d-pillola">${pallino(amb.toLowerCase())}<span>${nome}</span>${icona('giu', 'muted')}</span><span class="d-badge d-${amb.toLowerCase()}">${amb}</span><span class="d-sep"></span><span class="d-bott d-acc" data-r="esegui">${icona('esegui', 'bianco')}Esegui</span><span class="d-voce d-largo">${icona('stella', 'icon')}AI</span><span class="d-voce d-largo">${icona('piano', 'icon')}Piano</span></div>`;
+  `<div class="d-barra d-b-editor"><span class="d-pillola">${pallino(amb.toLowerCase())}<span>${nome}</span>${icona('giu', 'muted')}</span><span class="d-badge d-${amb.toLowerCase()}">${amb}</span><span class="d-sep"></span><span class="d-bott d-acc" data-r="esegui">${icona('esegui', 'bianco')}${tr('Esegui')}</span><span class="d-voce d-largo">${icona('stella', 'icon')}AI</span><span class="d-voce d-largo">${icona('piano', 'icon')}${tr('Piano')}</span></div>`;
 
 /* ------------------------------------------------------------------ editor SQL */
 

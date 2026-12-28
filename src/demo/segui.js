@@ -1,5 +1,6 @@
 /* Seguire una relazione: da un cliente ai suoi ordini, e alla riga di un ordine. */
 import { barraEditor, classe, editor, fase, finestra, fra, griglia, icona, mostra, pallino, pezzi, puntatore, reale, scheda, testo } from './base.js';
+import { tr } from '../lingua.js';
 
 const CLIENTI = [
   [1, 'Ada Moreau', 'London', 'United Kingdom', 34.1], [2, 'Grace Lindqvist', 'New York', 'United States', 18.6],
@@ -20,14 +21,14 @@ export default function segui(contenitore) {
   contenitore.innerHTML = finestra({
     cls: 'd-segui',
     schede: scheda({ r: 'schedaTabella', nome: 'customers', segno: icona('tabella') }) + scheda({ r: 'schedaEditor', nome: 'Shop (local) 2', segno: pallino('dev') }),
-    corpo: `<div class="d-pagina" data-r="pagina"><div class="d-barra d-oggetto">${icona('tabella')}<strong>customers</strong><span class="d-grigio">Tabella · Shop (local)</span></div>
-        <div class="d-affianco"><div class="d-colonna"><div class="d-risultati"><div data-r="clienti"></div></div><div class="d-piede"><span class="d-su"><strong>16 righe</strong> · 0 ms</span></div></div>
-        <div class="d-laterale"><h4>${icona('legame')}Riferimenti</h4><p class="d-grigio" data-r="quante"></p>
+    corpo: `<div class="d-pagina" data-r="pagina"><div class="d-barra d-oggetto">${icona('tabella')}<strong>customers</strong><span class="d-grigio">${tr('Tabella')} · Shop (local)</span></div>
+        <div class="d-affianco"><div class="d-colonna"><div class="d-risultati"><div data-r="clienti"></div></div><div class="d-piede"><span class="d-su"><strong>${tr('16 righe')}</strong> · 0 ms</span></div></div>
+        <div class="d-laterale"><h4>${icona('legame')}${tr('Riferimenti')}</h4><p class="d-grigio" data-r="quante"></p>
           <div class="d-sezione" data-r="sezione"><div class="d-tit" data-r="apri">${icona('destra', 'icon')}<strong>orders (customer_id) · <span data-r="conta">82</span></strong></div>
-          <div class="d-ref" data-r="ref"><div data-r="ordini"></div><div class="d-ref-piede"><span>Doppio clic: apre la riga</span><span class="d-bott">${icona('esterno', 'icon')}Apri</span></div></div></div></div></div></div>
+          <div class="d-ref" data-r="ref"><div data-r="ordini"></div><div class="d-ref-piede"><span>${tr('Doppio clic: apre la riga')}</span><span class="d-bott">${icona('esterno', 'icon')}${tr('Apri')}</span></div></div></div></div></div></div>
       <div class="d-pagina" data-r="query">${barraEditor()}<div class="d-editor" data-r="editor"></div>
-        <div class="d-risultati"><div data-r="riga"></div><div class="d-attesa" data-r="attesa"><span>${icona('tabella', 'link')}</span><strong>Ancora nessun risultato</strong><p>Esegui una query per vedere i risultati</p></div></div>
-        <div class="d-piede"><span data-r="piede"><strong>1 riga</strong> · 0 ms</span></div></div>`,
+        <div class="d-risultati"><div data-r="riga"></div><div class="d-attesa" data-r="attesa"><span>${icona('tabella', 'link')}</span><strong>${tr('Ancora nessun risultato')}</strong><p>${tr('Esegui una query per vedere i risultati')}</p></div></div>
+        <div class="d-piede"><span data-r="piede"><strong>${tr('1 riga')}</strong> · 0 ms</span></div></div>`,
   });
   const radice = contenitore.firstElementChild;
   const r = pezzi(radice);
@@ -61,7 +62,7 @@ export default function segui(contenitore) {
       const aperta = p >= 0.215;
       const nuova = fra(p, 0.49, 0.795);
       classe(ada, 'd-scelta', cliente);
-      testo(r.quante, cliente ? 'Chiavi esterne che puntano qui: 1' : 'Scegli una riga.');
+      testo(r.quante, cliente ? tr('Chiavi esterne che puntano qui: 1') : tr('Scegli una riga.'));
       mostra(r.sezione, cliente);
       testo(r.conta, p < 0.11 ? '…' : '82');
       classe(r.apri, 'd-aperto', aperta);

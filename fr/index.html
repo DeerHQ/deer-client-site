@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Deer Client, le client de bases de données qui manquait</title>
+  <meta name="description" content="Deer Client est une app de bureau open source pour travailler avec les bases de données : écrivez du SQL, explorez et modifiez les données, suivez les relations, et en production elle demande confirmation avant de modifier. Pour macOS, Windows et Linux.">
+  <meta name="theme-color" content="#ff6600">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deer Client, le client de bases de données qui manquait">
+  <meta property="og:description" content="Écrivez du SQL, explorez et modifiez les données, suivez les relations. Une app de bureau open source pour les bases de données avec lesquelles vous travaillez.">
+  <meta property="og:image" content="../assets/img/anteprima.jpg">
+  <link rel="canonical" href="https://deerhq.github.io/deer-client-site/fr/">
+  <link rel="alternate" hreflang="it" href="https://deerhq.github.io/deer-client-site/it/">
+  <link rel="alternate" hreflang="en" href="https://deerhq.github.io/deer-client-site/en/">
+  <link rel="alternate" hreflang="fr" href="https://deerhq.github.io/deer-client-site/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://deerhq.github.io/deer-client-site/">
+  <link rel="icon" href="../assets/img/marchio.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/font/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../stile.css">
+  <link rel="stylesheet" href="../demo.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../assets/js/sito.js" onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body>
+  <a class="salta" href="#contenuto">Aller au contenu</a>
+
+  <svg class="simboli" aria-hidden="true" focusable="false">
+    <symbol id="marchio" viewBox="312 163 640 1024">
+      <g fill="currentColor">
+        <path d="M398,696 L425,770 C385,762 357,746 357,728 C357,714 377,703 398,696Z"/>
+        <path d="M354,755 C390,797 510,815 625,815 C740,815 868,795 898,747 L899,842 C890,893 740,922 625,922 C510,922 370,900 354,842Z"/>
+        <path d="M354,881 C390,927 510,947 625,947 C740,947 868,925 900,878 L901,968 C890,1020 740,1048 625,1048 C510,1048 370,1025 353,968Z"/>
+        <path d="M353,1006 C390,1052 510,1071 625,1071 C740,1071 868,1050 902,1003 L903,1092 C903,1140 775,1177 625,1177 C475,1177 352,1140 352,1092Z"/>
+      </g>
+      <path class="pelo" fill-rule="evenodd" d="M322,188 Q321,173 333,174 C420,175 506,203 560,265 C625,232 705,235 758,282 C774,296 782,312 803,325 C830,343 862,353 895,368 L917,436 C905,452 893,467 868,466 C825,463 790,455 745,455 C600,456 462,580 425,714 C385,610 410,510 493,368 C370,362 328,285 322,188Z M383,226 C398,293 455,336 548,334 C510,265 455,228 383,226Z M657,311 C667,326 675,338 690,347 C705,356 720,356 755,355 C748,341 738,328 722,319 C705,311 685,310 657,311Z"/>
+      <path class="pelo" d="M697,484 C670,530 683,590 735,612 C800,640 855,672 891,722 C850,775 740,792 625,792 C560,792 500,786 443,775 C452,660 560,535 697,484Z"/>
+      <path fill="currentColor" d="M895,368 L929,383 Q942,390 938,403 C933,417 925,425 917,436 C875,428 872,385 895,368Z"/>
+    </symbol>
+  </svg>
+
+  <canvas id="scena" aria-hidden="true"></canvas>
+
+  <header class="testata">
+    <a class="marca" href="#inizio"><svg aria-hidden="true"><use href="#marchio"/></svg><span>Deer Client</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#che-cosa-fa">Ce qu'il fait</a>
+      <a href="#database">Bases de données</a>
+      <a href="#riservatezza">Confidentialité</a>
+      <a href="https://github.com/DeerHQ/deer-client">GitHub</a>
+    </nav>
+    <nav class="lingue" aria-label="Langue">
+      <a href="../it/" hreflang="it" lang="it" title="Italiano">it</a>
+      <a href="../en/" hreflang="en" lang="en" title="English">en</a>
+      <a href="../fr/" hreflang="fr" lang="fr" title="Français" aria-current="page">fr</a>
+    </nav>
+  </header>
+
+  <main id="contenuto">
+    <section class="inizio" id="inizio" data-posa="inizio" data-campo="#ff6600" aria-labelledby="t-inizio">
+      <img class="cervo-fermo" src="../assets/img/cervo.webp" width="900" height="1000" alt="" loading="lazy">
+      <div class="inizio-testo">
+        <h1 id="t-inizio">Le client<br>de bases de données<br>qui manquait.</h1>
+        <p class="grande">Deer Client est l'app de bureau pour travailler avec vos bases de données. Écrivez du SQL, explorez et corrigez les données, suivez les relations. Et en production, elle demande confirmation avant de modifier.</p>
+        <p class="azioni">
+          <a class="tasto" href="#che-cosa-fa">Voir ce qu'il fait</a>
+          <a class="tasto tasto-vuoto" href="https://github.com/DeerHQ/deer-client">Ouvrir le code sur GitHub</a>
+        </p>
+        <p class="nota">Open source, pour macOS, Windows et Linux. La première version publique, la 0.1.0, est en préparation.</p>
+      </div>
+    </section>
+
+    <section class="svolta" data-posa="svolta" data-campo="#ff6600" aria-labelledby="t-svolta">
+      <div class="svolta-testo">
+        <h2 id="t-svolta">Tout le travail sur les données, dans une seule fenêtre.</h2>
+        <p class="grande">Un client est le programme qu'on ouvre pour entrer dans une base de données : voir quelles tables s'y trouvent, lire les données, les modifier, les interroger. Voici comment Deer Client s'y prend.</p>
+      </div>
+    </section>
+
+    <div id="che-cosa-fa">
+      <section class="capitolo" data-posa="capitolo" data-demo="scrivi" data-campo="#ff6600" aria-labelledby="t-scrivi">
+        <div class="fermo">
+          <div class="capitolo-testo">
+            <h2 id="t-scrivi">Écrivez du SQL qui connaît votre schéma.</h2>
+            <p>Tables, colonnes et jointures se complètent pendant la saisie. Une colonne qui n'existe pas est soulignée avant l'exécution.</p>
+          </div>
+          <div class="finestra" role="img" aria-label="Dans l'éditeur, on écrit une requête avec une jointure : la complétion propose les colonnes avec leur type, un nom erroné est souligné puis corrigé, et dix lignes de résultats arrivent."><img src="../assets/img/scrivi.webp" width="1400" height="871" loading="lazy" alt=""></div>
+        </div>
+      </section>
+
+      <section class="capitolo" data-posa="capitolo" data-demo="esplora" data-campo="#f04a00" aria-labelledby="t-esplora">
+        <div class="fermo">
+          <div class="capitolo-testo">
+            <h2 id="t-esplora">Corrigez les données là où vous les lisez.</h2>
+            <p>Filtrez à partir d'une cellule et modifiez les valeurs sur place. Vous pouvez voir le SQL avant d'enregistrer et, si la base le permet, les modifications partent dans une seule transaction.</p>
+          </div>
+          <div class="finestra" role="img" aria-label="Dans la table orders, on filtre depuis le menu d'une cellule, on modifie une valeur, on regarde le SQL qui sera exécuté et on enregistre."><img src="../assets/img/esplora.webp" width="1400" height="871" loading="lazy" alt=""></div>
+        </div>
+      </section>
+
+      <section class="capitolo chiaro" data-posa="capitolo" data-demo="segui" data-campo="#a82a08" aria-labelledby="t-segui">
+        <div class="fermo">
+          <div class="capitolo-testo">
+            <h2 id="t-segui">D'une ligne, toutes celles qui y sont liées.</h2>
+            <p>Choisissez une cliente et voyez toutes ses commandes : ici, 82. S'il manque une clé étrangère dans la base, vous l'ajoutez seulement dans le client, sans toucher au schéma.</p>
+          </div>
+          <div class="finestra" role="img" aria-label="Dans la table customers, on choisit Ada Moreau : le panneau Références liste ses 82 commandes, et on ouvre de là la ligne liée."><img src="../assets/img/segui.webp" width="1400" height="871" loading="lazy" alt=""></div>
+        </div>
+      </section>
+
+      <section class="capitolo chiaro" data-posa="capitolo" data-demo="vedi" data-campo="#6b1a24" aria-labelledby="t-vedi">
+        <div class="fermo">
+          <div class="capitolo-testo">
+            <h2 id="t-vedi">Le schéma entier, d'un coup d'œil.</h2>
+            <p>Le diagramme se dispose tout seul. Comparez deux schémas et obtenez le script de migration, à relire avant de l'exécuter.</p>
+          </div>
+          <div class="finestra" role="img" aria-label="Cinq tables se disposent dans un diagramme avec leurs relations ; puis deux schémas sont comparés et un script de migration en sort."><img src="../assets/img/vedi.webp" width="1400" height="871" loading="lazy" alt=""></div>
+        </div>
+      </section>
+
+      <section class="capitolo chiaro" data-posa="capitolo" data-demo="proteggi" data-ferma="0.5" data-campo="#b80f1e" aria-labelledby="t-proteggi">
+        <div class="fermo">
+          <div class="capitolo-testo">
+            <h2 id="t-proteggi">En production, il demande d'abord.</h2>
+            <p>Une connexion PROD est rouge et demande confirmation à chaque modification. DROP, TRUNCATE, et DELETE ou UPDATE sans WHERE la demandent dans tous les environnements.</p>
+          </div>
+          <div class="finestra" role="img" aria-label="Sur une connexion PROD, avec la bande rouge, on exécute un DELETE sans WHERE : le client demande confirmation, on annule, et aucune ligne ne change."><img src="../assets/img/proteggi.webp" width="1400" height="871" loading="lazy" alt=""></div>
+        </div>
+      </section>
+
+      <section class="capitolo chiaro" data-posa="capitolo" data-demo="chiedi" data-campo="#1b1d3a" aria-labelledby="t-chiedi">
+        <div class="fermo">
+          <div class="capitolo-testo">
+            <h2 id="t-chiedi">L'IA propose. C'est vous qui exécutez.</h2>
+            <p>Elle reste éteinte tant que vous ne la configurez pas, et peut utiliser un modèle sur votre ordinateur. Le SQL qu'elle écrit ne part jamais tout seul.</p>
+          </div>
+          <div class="finestra" role="img" aria-label="Une requête échoue à cause d'une colonne mal écrite ; « Corriger avec l'IA » propose la correction sous forme de diff à accepter ou rejeter, et l'utilisateur l'exécute."><img src="../assets/img/chiedi.webp" width="1400" height="871" loading="lazy" alt=""></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="sguardo chiaro" data-posa="sguardo" data-campo="#0a0b12" aria-labelledby="t-sguardo">
+      <div class="fermo">
+        <h2 id="t-sguardo">Maintenant, regardez vos données dans les yeux.</h2>
+      </div>
+    </section>
+
+    <section class="foglio notte" data-posa="fuori" data-campo="#0a0b12" aria-labelledby="t-video">
+      <div class="colonna">
+        <h2 id="t-video">Regardez-la travailler.</h2>
+        <p class="grande">Une minute et demie de la vraie app, sur une boutique inventée. L'interface est ici en anglais ; elle parle aussi italien, allemand, espagnol, français et portugais.</p>
+        <video controls preload="none" poster="../assets/img/video.webp" width="1920" height="1080" src="../assets/deer-client.mp4"><a href="../assets/deer-client.mp4">Télécharger la vidéo</a></video>
+        <p class="nota">Les réponses de l'IA dans la vidéo viennent d'un modèle de test. Musique originale du projet.</p>
+      </div>
+    </section>
+
+    <section class="foglio carta" data-posa="fuori" data-campo="#0a0b12" aria-labelledby="t-veloce">
+      <div class="colonna">
+        <h2 id="t-veloce">Fait pour ne pas vous faire attendre.</h2>
+        <dl class="ritmo">
+          <div><dt>L'arbre des tables a sa propre connexion.</dt><dd>Vous continuez à explorer le schéma même pendant qu'une longue requête tourne.</dd></div>
+          <div><dt>Les résultats arrivent par pages.</dt><dd>Vous voyez tout de suite les 200 premières lignes. Les autres se chargent pendant le défilement, jusqu'à la limite de mémoire que vous choisissez.</dd></div>
+          <div><dt>L'export ne remplit pas la mémoire.</dt><dd>Toute la requête part sur disque une ligne à la fois, avec la progression et un bouton pour annuler.</dd></div>
+          <div><dt>Reprenez là où vous en étiez.</dt><dd>Éditeurs ouverts, fenêtre et historique reviennent au redémarrage. Deux appuis sur Maj et vous cherchez partout.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="foglio carta" data-posa="fuori" data-campo="#0a0b12" aria-labelledby="t-resto">
+      <div class="colonna">
+        <h2 id="t-resto">Le reste du travail est déjà dedans.</h2>
+        <div class="mestieri">
+          <section><h3>Comprendre les données</h3><ul><li>Graphiques et tableaux croisés à côté des résultats</li><li>Tableaux de bord construits avec vos requêtes</li><li>Notebooks avec SQL, texte et graphiques</li><li>Fichiers CSV, Parquet, JSON et Excel interrogés comme des tables</li></ul></section>
+          <section><h3>Comprendre les requêtes</h3><ul><li>Plan d'exécution en arbre, et comparaison de deux plans</li><li>Générateur visuel, avec les jointures tirées des clés</li><li>Conseils d'index, pour PostgreSQL</li><li>Curseurs multiples, extraits et les principales commandes de Vim</li></ul></section>
+          <section><h3>Déplacer les données</h3><ul><li>Export en CSV, Excel, JSON, SQL, Markdown et d'autres formats</li><li>Import depuis CSV, Excel et JSON avec les colonnes à associer</li><li>Copie de tables d'une base de données à une autre</li><li>Copie anonymisée pour le développement</li></ul></section>
+          <section><h3>Administrer</h3><ul><li>Sessions actives et verrous</li><li>Utilisateurs, rôles et privilèges</li><li>Sauvegarde et restauration pour PostgreSQL, MySQL et MariaDB, avec leurs outils installés</li><li>Comparaison des données, avec le script pour les aligner</li></ul></section>
+          <section><h3>Essayer sans risque</h3><ul><li>Simulation : exécutez sur des données inventées par un modèle local, la base n'est pas touchée</li><li>Transactions manuelles, avec la liste de ce qui est en attente</li><li>Connexions en lecture seule</li></ul></section>
+          <section><h3>Se connecter et automatiser</h3><ul><li>Tunnels SSH, proxys et SSL</li><li>Connexions importées depuis DBeaver, DataGrip et pgAdmin, sans mot de passe</li><li>Requêtes planifiées, app ouverte ou comme tâches du système, et ligne de commande</li><li>Serveur MCP local en lecture seule pour vos agents</li></ul></section>
+        </div>
+        <p class="nota">Certaines fonctions dépendent de la base de données à laquelle vous vous connectez.</p>
+      </div>
+    </section>
+
+    <section class="foglio carta" id="database" data-posa="fuori" data-campo="#ff6600" aria-labelledby="t-database">
+      <div class="colonna">
+        <h2 id="t-database">Les bases de données avec lesquelles vous travaillez.</h2>
+        <p class="grande">Certains pilotes sont déjà dans l'app. Les autres se téléchargent la première fois, après que vous avez accepté leur licence.</p>
+        <table class="motori">
+          <thead><tr><th scope="col">Base de données</th><th scope="col">Pilote</th><th scope="col">Testé sur</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">PostgreSQL</th><td>inclus</td><td>vrais serveurs, de la 13 à la 17</td></tr>
+            <tr><th scope="row">SQLite, H2</th><td>inclus</td><td>vrais fichiers</td></tr>
+            <tr><th scope="row">CockroachDB</th><td>inclus</td><td>un vrai serveur, sans les fonctions d'administration</td></tr>
+            <tr><th scope="row">MySQL, MariaDB, SQL Server, Oracle</th><td>à télécharger</td><td>vrais serveurs</td></tr>
+            <tr><th scope="row">DuckDB</th><td>à télécharger</td><td>vrais fichiers ; pas sur les Mac Intel</td></tr>
+            <tr><th scope="row">ClickHouse, Trino</th><td>à télécharger</td><td>vrais serveurs, avec moins de fonctions</td></tr>
+            <tr><th scope="row">MongoDB, Redis</th><td>inclus</td><td>pour l'instant seulement sur des serveurs simulés ; ils ont leur propre onglet, sans SQL</td></tr>
+            <tr><th scope="row">Snowflake</th><td>à télécharger</td><td>pas encore sur un vrai serveur</td></tr>
+            <tr><th scope="row">Toute autre base JDBC</th><td>votre fichier JAR</td><td>dépend du pilote</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="riserbo" id="riservatezza" data-posa="riserbo" data-campo="#ff6600" aria-labelledby="t-riserbo">
+      <div class="colonna">
+        <h2 id="t-riserbo">Vos données ne passent pas par nous.</h2>
+        <ul class="promesse">
+          <li><strong>Aucune télémétrie.</strong> Deer Client n'envoie pas de statistiques et n'a pas de services à lui à contacter.</li>
+          <li><strong>Les mots de passe restent dans le système.</strong> Trousseau sur macOS, Gestionnaire d'identification sur Windows, Secret Service sur Linux.</li>
+          <li><strong>Vous décidez de ce qui part.</strong> Un service d'IA externe ne reçoit que ce que vous lui envoyez. Historique, éditeurs et derniers résultats restent sur votre ordinateur.</li>
+          <li><strong>Le code est ouvert.</strong> Licence Apache 2.0 : vous pouvez le lire, le compiler et le modifier.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="fine" id="prova" data-posa="fine" data-campo="#ff6600" aria-labelledby="t-fine">
+      <img class="cervo-fermo" src="../assets/img/cervo-corna.webp" width="900" height="1000" alt="" loading="lazy">
+      <div class="fine-testo">
+        <h2 id="t-fine">Essayez-le depuis le code.</h2>
+        <p class="grande">Les paquets prêts à installer arriveront avec la 0.1.0. Aujourd'hui, Deer Client se compile avec le JDK 25, et la page d'accueil propose une base de données d'exemple.</p>
+        <div class="comandi">
+          <pre id="comandi" tabindex="0" aria-label="Commandes pour compiler et lancer"><code>git clone https://github.com/DeerHQ/deer-client.git
+cd deer-client
+./gradlew :app-desktop:run</code></pre>
+          <button type="button" data-copia="comandi">Copier</button>
+        </div>
+        <p class="azioni"><a class="tasto" href="https://github.com/DeerHQ/deer-client">Ouvrir le code sur GitHub</a></p>
+        <p class="nota">Testé à la main sur macOS avec Apple silicon et sur Windows x64. Sous Linux, pour l'instant, seulement en conteneur.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <p>Deer Client, licence Apache 2.0. Les noms des bases de données et des systèmes sont des marques de leurs propriétaires respectifs.</p>
+    <nav aria-label="Liens"><a href="#che-cosa-fa">Ce qu'il fait</a><a href="#database">Bases de données</a><a href="#riservatezza">Confidentialité</a><a href="https://github.com/DeerHQ/deer-client">GitHub</a></nav>
+  </footer>
+</body>
+</html>

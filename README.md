@@ -1,6 +1,6 @@
 # deer-client-site
 
-The website of [Deer Client](https://github.com/DeerHQ/deer-client): one static page, in Italian. As you scroll, the deer of the logo turns to face you and grows a twelve-point rack, one pair of tines for each thing the client does.
+The website of [Deer Client](https://github.com/DeerHQ/deer-client): one static page, in English, French and Italian. As you scroll, the deer of the logo turns to face you and grows a twelve-point rack, one pair of tines for each thing the client does.
 
 ## Run it
 
@@ -16,7 +16,8 @@ Opening `index.html` as a file does not work, because the page uses JavaScript m
 
 | To change | Look in |
 | --- | --- |
-| Text, links, sections, the colour behind each section (`data-campo`) | `index.html` |
+| Text, links, sections, the colour behind each section (`data-campo`) | `it/index.html`, `en/index.html`, `fr/index.html` |
+| Labels inside the six windows, in each language | `src/lingua.js` |
 | Type, layout, colours | `stile.css` |
 | The six animated windows | `src/demo/`, `demo.css` |
 | Where the deer stands and how far the antlers have grown | `pose()` and `TAPPE` in `src/sito.js` |
@@ -26,6 +27,14 @@ Opening `index.html` as a file does not work, because the page uses JavaScript m
 After a change in `src/`, run `npm install` once, then `npm run build`, and commit `assets/js/`.
 
 The deer comes from the official logo (`docs/assets/mark-dark.svg` in deer-client): seen from the side, the model matches it.
+
+## Languages
+
+Each language has its own folder: `it/`, `en/` and `fr/`. The three pages have the same markup and share `assets/`, `stile.css` and `demo.css`. A change to the structure must be made in all three.
+
+`index.html` at the root only picks the language. It uses the one saved by the language selector, otherwise the first browser language that is one of the three, otherwise English. Each page links the other two with `hreflang`.
+
+The windows read the language from `<html lang>`. Their labels are the app's own, taken from `messages_en.properties` and `messages_fr.properties` in deer-client; `src/lingua.js` keys them by the Italian text, which is the fallback.
 
 ## Rules
 
@@ -37,8 +46,9 @@ The deer comes from the official logo (`docs/assets/mark-dark.svg` in deer-clien
 ## Before publishing
 
 - `github.com/DeerHQ/deer-client` is linked in the page and is still private: visitors get a 404 until it is public.
-- When 0.1.0 is out, replace the «in preparazione» note in the hero and the last section with the downloads.
+- When 0.1.0 is out, replace the «in preparazione» note in the hero and the last section with the downloads, in all three languages.
 - `og:image` needs an absolute address once the site has a domain.
+- The `canonical` and `hreflang` links use `https://deerhq.github.io/deer-client-site/`: change them in the four `index.html` files if the address changes.
 
 ## Licenses
 

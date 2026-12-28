@@ -1,5 +1,6 @@
 /* Vedere lo schema: il diagramma si compone, poi il confronto scrive la migrazione. */
 import { classe, colora, dolce, fase, finestra, fra, icona, mostra, pallino, pezzi, puntatore, scheda, stile } from './base.js';
+import { tr } from '../lingua.js';
 
 const TABELLE = {
   customers: [['id', 'integer', 'pk'], ['name', 'text'], ['city', 'text'], ['country', 'text'], ['credit', 'real']],
@@ -32,19 +33,19 @@ const ddl = (n) => colora(`CREATE TABLE customers (\n  ${['id INTEGER PRIMARY KE
 
 const tabella = (nome) => `<div class="d-er-t" data-r="t_${nome}"><h5>${nome}</h5>${TABELLE[nome]
   .map(([n, t, k]) => `<div class="${k === 'pk' ? 'd-pk' : ''}"><i>${k === 'pk' ? '◆' : k === 'fk' ? '<svg viewBox="0 0 10 10"><path d="M2 8L8 2M3.5 2H8V6.5"/></svg>' : ''}</i><span>${n}</span><small>${t}</small></div>`).join('')}</div>`;
-const lato = (nome, conn) => `<label>${nome}</label><span class="d-campo d-combo">${conn}${icona('giu', 'muted')}</span><span class="d-campo d-combo d-medio">(predefinito)${icona('giu', 'muted')}</span>`;
+const lato = (nome, conn) => `<label>${nome}</label><span class="d-campo d-combo">${conn}${icona('giu', 'muted')}</span><span class="d-campo d-combo d-medio">${tr('(predefinito)')}${icona('giu', 'muted')}</span>`;
 
 export default function vedi(contenitore) {
   contenitore.innerHTML = finestra({
     cls: 'd-vedi',
-    schede: scheda({ r: 'schedaEr', nome: 'ER Shop (local)', segno: icona('er') }) + scheda({ r: 'schedaDiff', nome: 'Confronto di schemi', segno: icona('diff', 'icon') }),
-    corpo: `<div class="d-pagina" data-r="er"><div class="d-barra d-medio"><span class="d-tasto">${icona('meno', 'icon')}</span><span class="d-grigio">100%</span><span class="d-tasto">${icona('piu', 'icon')}</span><span class="d-voce">${icona('adatta', 'icon')}Adatta</span><span class="d-sep"></span><span class="d-voce">${icona('disponi', 'icon')}Disposizione automatica</span><span class="d-campo d-combo d-largo">Crow's foot${icona('giu', 'muted')}</span></div>
+    schede: scheda({ r: 'schedaEr', nome: 'ER Shop (local)', segno: icona('er') }) + scheda({ r: 'schedaDiff', nome: tr('Confronto di schemi'), segno: icona('diff', 'icon') }),
+    corpo: `<div class="d-pagina" data-r="er"><div class="d-barra d-medio"><span class="d-tasto">${icona('meno', 'icon')}</span><span class="d-grigio">100%</span><span class="d-tasto">${icona('piu', 'icon')}</span><span class="d-voce">${icona('adatta', 'icon')}${tr('Adatta')}</span><span class="d-sep"></span><span class="d-voce">${icona('disponi', 'icon')}${tr('Disposizione automatica')}</span><span class="d-campo d-combo d-largo">Crow's foot${icona('giu', 'muted')}</span></div>
         <div class="d-tela" data-r="tela"><svg data-r="linee"></svg>${Object.keys(TABELLE).map(tabella).join('')}</div></div>
-      <div class="d-pagina" data-r="diff"><div class="d-scelte"><div>${lato('Sorgente', `${pallino('dev')}Shop (local)`)}</div><div>${lato('Destinazione', `${pallino('uat')}Shop (staging)`)}</div>
-          <div class="d-azione"><span class="d-bott d-acc" data-r="confronta">${icona('diff', 'bianco')}Confronta</span><span class="d-esito"><span data-r="prima">Scegli i due schemi e premi «Confronta».</span><span data-r="dopo">0 aggiunte, 0 tolte, 2 cambiate, 3 uguali</span></span></div></div>
+      <div class="d-pagina" data-r="diff"><div class="d-scelte"><div>${lato(tr('Sorgente'), `${pallino('dev')}Shop (local)`)}</div><div>${lato(tr('Destinazione'), `${pallino('uat')}Shop (staging)`)}</div>
+          <div class="d-azione"><span class="d-bott d-acc" data-r="confronta">${icona('diff', 'bianco')}${tr('Confronta')}</span><span class="d-esito"><span data-r="prima">${tr('Scegli i due schemi e premi «Confronta».')}</span><span data-r="dopo">${tr('0 aggiunte, 0 tolte, 2 cambiate, 3 uguali')}</span></span></div></div>
         <div class="d-confronto"><div class="d-albero" data-r="albero">${ALBERO.map(([k, s, n, d, i]) => `<div class="d-ramo d-r-${k} ${s === '+' ? 'd-piu' : 'd-cambia'}">${k === 't' ? icona('giu', 'muted') : ''}${icona(i)}<span>${s} ${n}</span><small>${d}</small></div>`).join('')}</div>
-          <div class="d-script"><div class="d-ddl">${[['DDL della sorgente', 5], ['DDL della destinazione', 4]].map(([t, n], i) => `<div><strong>${t}</strong><pre data-r="ddl${i}">${ddl(n)}</pre></div>`).join('')}</div><div class="d-script-t"><strong>Script di migrazione (destinazione → sorgente)</strong><span class="d-bott d-largo">${icona('esterno', 'icon')}Apri nell'editor SQL</span></div>
-          <p data-r="cambia">Lo script cambia: Shop (staging) · shop.db</p><pre data-r="script">${SCRIPT.map((s) => `<div>${colora(s)}</div>`).join('')}</pre></div></div></div>`,
+          <div class="d-script"><div class="d-ddl">${[[tr('DDL della sorgente'), 5], [tr('DDL della destinazione'), 4]].map(([t, n], i) => `<div><strong>${t}</strong><pre data-r="ddl${i}">${ddl(n)}</pre></div>`).join('')}</div><div class="d-script-t"><strong>${tr('Script di migrazione (destinazione → sorgente)')}</strong><span class="d-bott d-largo">${icona('esterno', 'icon')}${tr("Apri nell'editor SQL")}</span></div>
+          <p data-r="cambia">${tr('Lo script cambia: Shop (staging) · shop.db')}</p><pre data-r="script">${SCRIPT.map((s) => `<div>${colora(s)}</div>`).join('')}</pre></div></div></div>`,
   });
   const radice = contenitore.firstElementChild;
   const r = pezzi(radice);

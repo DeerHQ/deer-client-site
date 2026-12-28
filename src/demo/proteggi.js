@@ -1,5 +1,6 @@
 /* Un ambiente protetto: la striscia rossa, l'avviso, la conferma e nessuna riga toccata. */
 import { barraEditor, classe, editor, finestra, fra, griglia, icona, mostra, navigatore, pallino, pezzi, puntatore, reale, scheda, scrittura, testo } from './base.js';
+import { tr } from '../lingua.js';
 
 const RIGHE = [
   [1, 3, 'shipped', 72, '02 18:23'], [2, 14, 'paid', 18, '02 23:28'], [3, 2, 'pending', 48, '03 07:46'], [4, 2, 'pending', 118, '03 09:32'],
@@ -14,12 +15,12 @@ export default function proteggi(contenitore) {
     schede: scheda({ nome: 'Shop (production) 1', segno: `${pallino('prod')}<small class="d-amb d-prod d-pieno">PROD</small>`, stato: 'd-attiva d-t-prod' }),
     nav: navigatore({ scelta: 'PROD' }),
     corpo: `<div class="d-striscia"></div>${barraEditor({ nome: 'Shop (production)', amb: 'PROD' })}
-      <div class="d-editor" data-r="editor"><div class="d-nota d-avviso" data-r="nota">DELETE senza WHERE: cambia tutte le righe</div></div>
+      <div class="d-editor" data-r="editor"><div class="d-nota d-avviso" data-r="nota">${tr('DELETE senza WHERE: cambia tutte le righe')}</div></div>
       <div class="d-problemi"><span data-r="problemi"></span></div>
-      <div class="d-linguette"><span data-r="lRis">${icona('tabella')}Risultati</span><span data-r="lOut">${icona('uscita', 'icon')}Output</span></div>
-      <div class="d-risultati"><div class="d-pagina" data-r="pRis"><div data-r="griglia"></div></div><div class="d-pagina d-uscita" data-r="pOut"><div>15:18:24&nbsp; ✓ SELECT * FROM orders; <span class="d-larga">— 200 righe (altre disponibili) · 3 ms</span></div><div data-r="saltata">15:19:02&nbsp; ⊘ non eseguita: DELETE FROM orders;</div></div></div>
-      <div class="d-piede"><span data-r="piede"><strong>200 righe</strong> · 3 ms · altre disponibili</span></div>`,
-    extra: `<div class="d-dialogo d-d-conferma" data-r="dialogo"><header>Confermi l'esecuzione?</header><section><h3>Confermi l'esecuzione?</h3><p>Connessione «Shop (production)» (PROD), database «shop.db».<br>L'istruzione può cancellare dati o oggetti (DROP, TRUNCATE, DELETE o UPDATE senza WHERE).</p><p>DELETE FROM orders;</p></section><footer><span class="d-bott">OK</span><span class="d-bott d-acc" data-r="annulla">Annulla</span></footer></div>`,
+      <div class="d-linguette"><span data-r="lRis">${icona('tabella')}${tr('Risultati')}</span><span data-r="lOut">${icona('uscita', 'icon')}${tr('Output')}</span></div>
+      <div class="d-risultati"><div class="d-pagina" data-r="pRis"><div data-r="griglia"></div></div><div class="d-pagina d-uscita" data-r="pOut"><div>15:18:24&nbsp; ✓ SELECT * FROM orders; <span class="d-larga">— ${tr('200 righe (altre disponibili)')} · 3 ms</span></div><div data-r="saltata">15:19:02&nbsp; ⊘ ${tr('non eseguita')}: DELETE FROM orders;</div></div></div>
+      <div class="d-piede"><span data-r="piede"><strong>${tr('200 righe')}</strong> · 3 ms · ${tr('altre disponibili')}</span></div>`,
+    extra: `<div class="d-dialogo d-d-conferma" data-r="dialogo"><header>${tr("Confermi l'esecuzione?")}</header><section><h3>${tr("Confermi l'esecuzione?")}</h3><p>${tr('Connessione «Shop (production)» (PROD), database «shop.db».')}<br>${tr("L'istruzione può cancellare dati o oggetti (DROP, TRUNCATE, DELETE o UPDATE senza WHERE).")}</p><p>DELETE FROM orders;</p></section><footer><span class="d-bott">OK</span><span class="d-bott d-acc" data-r="annulla">${tr('Annulla')}</span></footer></div>`,
   });
   const radice = contenitore.firstElementChild;
   const r = pezzi(radice);
@@ -42,7 +43,7 @@ export default function proteggi(contenitore) {
       const avviso = p >= 0.17;
       ed.imposta(t, { pos, onde: avviso ? [{ riga: 1, da: 0, lungo: 18, tipo: 'avv' }] : [] });
       mostra(r.nota, fra(p, 0.19, 0.29));
-      testo(r.problemi, avviso ? '0 errori, 1 avviso' : '');
+      testo(r.problemi, avviso ? tr('0 errori, 1 avviso') : '');
       classe(r.esegui, 'd-premuto', fra(p, 0.337, 0.367));
       mostra(r.dialogo, fra(p, 0.36, 0.66));
       classe(r.annulla, 'd-premuto', fra(p, 0.642, 0.672));
