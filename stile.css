@@ -190,12 +190,15 @@ html:not(.js) .cervo-fermo, .senza-scena .cervo-fermo { display: block; }
 }
 
 /* Sui telefoni stretti il selettore di lingua prende il posto del primo link. */
-@media (max-width: 559px) {
+@media (max-width: 639px) {
   .testata nav:not(.lingue) a:first-child { display: none; }
   /* Qui bastano le bandiere: il codice resta per chi usa un lettore di schermo. */
   .lingue a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .lingue a { padding: 12px 5px !important; }
 }
+
+/* Sotto i 390 px il link non ci sta accanto alle bandiere: il tasto per scaricare è subito sotto. */
+@media (max-width: 389px) { .testata nav:not(.lingue) { display: none; } .lingue { margin-left: auto; } }
 
 /* Schermi larghi ma bassi: il testo cede spazio alla finestra */
 @media (min-width: 900px) and (max-height: 640px) {
