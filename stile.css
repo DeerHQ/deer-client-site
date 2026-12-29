@@ -169,7 +169,7 @@ html:not(.js) .cervo-fermo, .senza-scena .cervo-fermo { display: block; }
   .inizio-testo, .fine-testo { grid-column: 1; }
   .inizio-testo { gap: 16px; }
   .inizio { min-height: 0; padding-top: max(calc(47 * var(--vh)), 270px); }
-  h1 { font-size: clamp(3.1rem, 15.4vw, 6.5rem); }
+  h1 { font-size: clamp(2.7rem, 13.8vw, 6.5rem); }
   .cervo-fermo { grid-row: auto; width: min(64vw, 40vh); }
   .fine { padding-top: calc(60 * var(--vh)); }
   .scelte > section { grid-template-columns: minmax(0, 1fr); }
