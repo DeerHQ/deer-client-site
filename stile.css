@@ -67,7 +67,7 @@ main, .piede { position: relative; z-index: 1; }
 /* Inizio */
 .inizio, .fine { min-height: calc(100 * var(--vh)); padding: calc(var(--testata) + 16px) var(--lato) 40px; display: grid; grid-template-columns: 1fr minmax(0, min(46vw, 760px)); align-items: center; }
 .inizio-testo, .fine-testo { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(18px, 2.6vh, 30px); }
-h1 { font-size: clamp(3.4rem, min(8.6vw, 17vh), 9.6rem); line-height: .84; font-weight: 900; letter-spacing: -.03em; }
+h1 { font-size: clamp(3.4rem, min(7.4vw, 16vh), 8.8rem); line-height: .84; font-weight: 900; letter-spacing: -.03em; }
 .inizio .grande { max-width: 34em; }
 .inizio .nota { max-width: 32em; }
 
