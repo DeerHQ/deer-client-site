@@ -49,10 +49,6 @@ The windows read the language from `<html lang>`. Their labels are the app's own
 
 The version number is in the opening note and in the «scarica» section of the three pages: text, file links, `SHA256SUMS` and release notes. Links name the version because the packages carry it in their file name.
 
-## The comparison
-
-The «perche» section says what DBeaver Community and SSMS offer, with a date and links to their official pages. Check those pages again before changing a sentence there, then update the date.
-
 ## If the address changes
 
 `canonical` and `hreflang` use `https://deerhq.github.io/deer-client-site/`: change them in the four `index.html` files. `og:image` still needs an absolute address.
