@@ -1,7 +1,6 @@
 // La regia: lo scorrimento decide la posa del cervo, il colore del campo e a che
 // punto è ogni finestra. Nessuno scorrimento forzato: la pagina resta del lettore.
 import { montaDemo } from './demo/index.js';
-import { tr } from './lingua.js';
 
 const radice = document.documentElement;
 const tela = document.getElementById('scena');
@@ -225,15 +224,6 @@ import('./scena/scena.js')
     console.warn('Scena 3D non disponibile:', e.message);
     radice.classList.add('senza-scena');
   });
-
-/* ---------- Copia ---------- */
-for (const b of document.querySelectorAll('[data-copia]')) {
-  b.addEventListener('click', async () => {
-    const testo = document.getElementById(b.dataset.copia).textContent;
-    try { await navigator.clipboard.writeText(testo); b.textContent = tr('Copiato'); } catch { b.textContent = tr('Non riuscito'); }
-    setTimeout(() => { b.textContent = tr('Copia'); }, 1800);
-  });
-}
 
 /* ---------- Lingua ---------- */
 // La scelta fatta nel selettore vale anche per le visite dopo: la legge l'index.html della radice.

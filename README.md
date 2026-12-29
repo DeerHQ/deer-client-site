@@ -45,12 +45,13 @@ The windows read the language from `<html lang>`. Their labels are the app's own
 - With `prefers-reduced-motion` nothing is scrubbed: the windows show one finished moment and the deer changes pose only between sections.
 - Without WebGL the page shows still pictures of the deer; without JavaScript, real screenshots of the app.
 
-## Before publishing
+## When a new version of the client is out
 
-- `github.com/DeerHQ/deer-client` is linked in the page and is still private: visitors get a 404 until it is public.
-- When 0.1.0 is out, replace the «in preparazione» note in the hero and the last section with the downloads, in all three languages.
-- `og:image` needs an absolute address once the site has a domain.
-- The `canonical` and `hreflang` links use `https://deerhq.github.io/deer-client-site/`: change them in the four `index.html` files if the address changes.
+The version number is in the opening note and in the «scarica» section of the three pages: text, file links, `SHA256SUMS` and release notes. Links name the version because the packages carry it in their file name.
+
+## If the address changes
+
+`canonical` and `hreflang` use `https://deerhq.github.io/deer-client-site/`: change them in the four `index.html` files. `og:image` still needs an absolute address.
 
 ## Licenses
 

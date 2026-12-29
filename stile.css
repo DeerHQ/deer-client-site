@@ -67,7 +67,7 @@ main, .piede { position: relative; z-index: 1; }
 /* Inizio */
 .inizio, .fine { min-height: calc(100 * var(--vh)); padding: calc(var(--testata) + 16px) var(--lato) 40px; display: grid; grid-template-columns: 1fr minmax(0, min(46vw, 760px)); align-items: center; }
 .inizio-testo, .fine-testo { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(18px, 2.6vh, 30px); }
-h1 { font-size: clamp(3.4rem, min(8.6vw, 17vh), 9.6rem); line-height: .84; font-weight: 900; letter-spacing: -.03em; }
+h1 { font-size: clamp(3.4rem, min(7.4vw, 16vh), 8.8rem); line-height: .84; font-weight: 900; letter-spacing: -.03em; }
 .inizio .grande { max-width: 34em; }
 .inizio .nota { max-width: 32em; }
 
@@ -83,7 +83,7 @@ h1 { font-size: clamp(3.4rem, min(8.6vw, 17vh), 9.6rem); line-height: .84; font-
 .capitolo .fermo { padding: calc(var(--testata) + 1.2 * var(--vh)) var(--lato) 0; display: flex; flex-direction: column; align-items: center; gap: calc(2.4 * var(--vh)); }
 .capitolo-testo { width: min(100%, 41rem); text-align: center; display: grid; gap: 10px; }
 .capitolo h2 { font-size: clamp(2.1rem, min(3.9vw, 6.4vh), 3.9rem); }
-.capitolo p { font-size: clamp(1rem, .9rem + .25vw, 1.1875rem); line-height: 1.42; font-weight: 500; text-wrap: balance; }
+.capitolo p { max-width: 33rem; justify-self: center; font-size: clamp(1rem, .9rem + .25vw, 1.1875rem); line-height: 1.42; font-weight: 500; text-wrap: balance; }
 .finestra { flex: none; width: min(62vw, calc(94 * var(--vh)), 1300px); height: calc(53 * var(--vh)); border-radius: 12px; overflow: hidden; background: #141518; color: #e4e5e9; text-align: left; box-shadow: 0 2px 6px rgb(20 4 0 / .35), 0 34px 70px -18px rgb(20 4 0 / .6); }
 .finestra > img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
 
@@ -124,10 +124,16 @@ h1 { font-size: clamp(3.4rem, min(8.6vw, 17vh), 9.6rem); line-height: .84; font-
 
 /* Fine */
 .fine { min-height: calc(112 * var(--vh)); }
-.comandi { position: relative; border-radius: 10px; background: var(--inchiostro); color: var(--avorio); }
-.comandi pre { overflow-x: auto; padding: 20px 96px 20px 22px; font: 500 .9375rem/1.7 'JetBrains Mono Variable', monospace; }
-.comandi button { position: absolute; right: 10px; top: 10px; padding: 10px 14px; border: 0; border-radius: 6px; background: #3a2417; color: var(--avorio); font: 600 .875rem 'Mona Sans Variable', sans-serif; cursor: pointer; }
-.comandi button:hover { background: #57351f; }
+.scarichi { width: 100%; border-collapse: collapse; text-align: left; }
+.scarichi th, .scarichi td { padding: 10px 16px 10px 0; border-top: 1px solid rgb(28 15 8 / .35); vertical-align: middle; }
+.scarichi thead th { border: 0; padding-block: 0 6px; font-weight: 550; font-size: .9375rem; }
+.scarichi tbody th { font-weight: 750; font-size: clamp(1.0625rem, 1rem + .4vw, 1.375rem); letter-spacing: -.01em; line-height: 1.2; }
+.scarichi a { display: inline-block; padding: 9px 16px; border: 2px solid var(--inchiostro); border-radius: 8px; font-weight: 650; line-height: 1.2; text-decoration: none; }
+.scarichi td:nth-child(2) { white-space: nowrap; }
+.scarichi td:nth-child(2) a { background: var(--inchiostro); color: var(--avorio); }
+.scarichi a:hover { background: #000; border-color: #000; color: var(--avorio); }
+.avvisi { display: grid; gap: 10px; max-width: 40em; font-size: .9375rem; line-height: 1.5; font-weight: 500; }
+.avvisi strong { font-weight: 750; }
 .piede { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; background: var(--inchiostro); color: var(--avorio); padding: 32px var(--lato); font-size: .9375rem; }
 .piede nav { display: flex; flex-wrap: wrap; gap: 6px 24px; }
 .piede a { padding: 6px 0; }
@@ -136,24 +142,23 @@ h1 { font-size: clamp(3.4rem, min(8.6vw, 17vh), 9.6rem); line-height: .84; font-
 .cervo-fermo { display: none; grid-column: 1; grid-row: 1; width: min(44vw, 80vh); justify-self: center; }
 html:not(.js) .cervo-fermo, .senza-scena .cervo-fermo { display: block; }
 
-@media (max-width: 1240px) {
-  .comandi pre { padding: 58px 18px 18px; }
-}
+/* Con meno spazio il menu perde GitHub, che resta nel piede. */
+.testata nav a { white-space: nowrap; }
+@media (max-width: 1000px) { .testata nav:not(.lingue) a:nth-child(3) { display: none; } }
 
 @media (max-width: 899px) {
   :root { --testata: 60px; }
   .testata nav:not(.lingue) a:not(:first-child):not(:last-child) { display: none; }
   .lingue { margin-left: 10px; }
-  .marca, .testata nav a { white-space: nowrap; }
+  .marca { white-space: nowrap; }
   .testata { gap: 16px; }
   .inizio, .fine { grid-template-columns: minmax(0, 1fr); align-items: end; padding-bottom: 28px; }
   .inizio-testo, .fine-testo { grid-column: 1; }
   .inizio-testo { gap: 16px; }
   .inizio { min-height: 0; padding-top: max(calc(47 * var(--vh)), 270px); }
-  h1 { font-size: clamp(3.1rem, 15.4vw, 6.5rem); }
+  h1 { font-size: clamp(2.7rem, 13.8vw, 6.5rem); }
   .cervo-fermo { grid-row: auto; width: min(64vw, 40vh); }
   .fine { padding-top: calc(60 * var(--vh)); }
-  .comandi pre { font-size: .875rem; }
   .svolta-testo { padding-bottom: calc(48 * var(--vh)); }
   .capitolo { height: calc(200 * var(--vh)); }
   .capitolo .fermo { padding-top: calc(var(--testata) + 4px); padding-inline: 14px; gap: 14px; }
@@ -171,12 +176,15 @@ html:not(.js) .cervo-fermo, .senza-scena .cervo-fermo { display: block; }
 }
 
 /* Sui telefoni stretti il selettore di lingua prende il posto del primo link. */
-@media (max-width: 559px) {
+@media (max-width: 639px) {
   .testata nav:not(.lingue) a:first-child { display: none; }
   /* Qui bastano le bandiere: il codice resta per chi usa un lettore di schermo. */
   .lingue a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .lingue a { padding: 12px 5px !important; }
 }
+
+/* Sotto i 390 px il link non ci sta accanto alle bandiere: il tasto per scaricare è subito sotto. */
+@media (max-width: 389px) { .testata nav:not(.lingue) { display: none; } .lingue { margin-left: auto; } }
 
 /* Schermi larghi ma bassi: il testo cede spazio alla finestra */
 @media (min-width: 900px) and (max-height: 640px) {

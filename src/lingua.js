@@ -47,7 +47,6 @@ const TESTI = {
     'Rifiuta (Esc)': 'Reject (Esc)', 'Accetta (Tab)': 'Accept (Tab)', 'Richiesta in corso…': 'Request in progress…',
     'La colonna si chiama name, non nme.': 'The column is called name, not nme.',
     // pagina
-    Copiato: 'Copied', 'Non riuscito': 'Failed',
   },
   fr: {
     'Tabelle (5)': 'Tables (5)', Esegui: 'Exécuter', Piano: 'Plan',
@@ -84,7 +83,6 @@ const TESTI = {
     'Tab accetta, Esc rifiuta. Niente viene eseguito.': "Tab accepte, Échap rejette. Rien n'est exécuté.",
     'Rifiuta (Esc)': 'Rejeter (Échap)', 'Accetta (Tab)': 'Accepter (Tab)', 'Richiesta in corso…': 'Demande en cours…',
     'La colonna si chiama name, non nme.': "La colonne s'appelle name, pas nme.",
-    Copiato: 'Copié', 'Non riuscito': 'Échec',
   },
 };
 
