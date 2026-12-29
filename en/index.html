@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Deer Client, the database client that was missing</title>
-  <meta name="description" content="Deer Client is an open source desktop app for working with databases: write SQL, explore and edit data, follow relationships, and in production it asks before it changes anything. For macOS, Windows and Linux.">
+  <title>Deer Client, the database client with no Pro version</title>
+  <meta name="description" content="Deer Client is a free, open source database client: visual query builder, charts, schema compare and scheduled queries are already included. For PostgreSQL, MySQL, SQL Server, Oracle and more, on macOS, Windows and Linux.">
   <meta name="theme-color" content="#ff6600">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Deer Client, the database client that was missing">
-  <meta property="og:description" content="Write SQL, explore and edit data, follow relationships. An open source desktop app for the databases you work with.">
+  <meta property="og:title" content="Deer Client, the database client with no Pro version">
+  <meta property="og:description" content="Visual query builder, charts, schema compare and scheduled queries, already included. Free and open source, for macOS, Windows and Linux.">
   <meta property="og:image" content="../assets/img/anteprima.jpg">
   <link rel="canonical" href="https://deerhq.github.io/deer-client-site/en/">
   <link rel="alternate" hreflang="it" href="https://deerhq.github.io/deer-client-site/it/">
@@ -17,8 +17,8 @@
   <link rel="alternate" hreflang="x-default" href="https://deerhq.github.io/deer-client-site/">
   <link rel="icon" href="../assets/img/marchio.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/font/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../stile.css?v=3">
-  <link rel="stylesheet" href="../demo.css?v=3">
+  <link rel="stylesheet" href="../stile.css?v=4">
+  <link rel="stylesheet" href="../demo.css?v=4">
   <script>document.documentElement.classList.add('js')</script>
   <script type="module" src="../assets/js/sito.js" onerror="document.documentElement.classList.remove('js')"></script>
 </head>
@@ -54,10 +54,11 @@
   <header class="testata">
     <a class="marca" href="#inizio"><svg aria-hidden="true"><use href="#marchio"/></svg><span>Deer Client</span></a>
     <nav aria-label="Main navigation">
-      <a href="#che-cosa-fa">What it does</a>
+      <a href="#che-cosa-fa">What it solves</a>
+      <a href="#perche">Why switch</a>
       <a href="#database">Databases</a>
-      <a href="#riservatezza">Privacy</a>
       <a href="https://github.com/DeerHQ/deer-client">GitHub</a>
+      <a href="#scarica">Download</a>
     </nav>
     <nav class="lingue" aria-label="Language">
       <a href="../it/" hreflang="it" lang="it" title="Italiano"><svg class="bandiera" width="18" height="12" aria-hidden="true" focusable="false"><use href="#b-it"/></svg><span>it</span></a>
@@ -70,20 +71,20 @@
     <section class="inizio" id="inizio" data-posa="inizio" data-campo="#ff6600" aria-labelledby="t-inizio">
       <img class="cervo-fermo" src="../assets/img/cervo.webp" width="900" height="1000" alt="" loading="lazy">
       <div class="inizio-testo">
-        <h1 id="t-inizio">The database<br>client that<br>was missing.</h1>
-        <p class="grande">Deer Client is the desktop app for working with your databases. Write SQL, explore and fix data, follow relationships. And in production it asks before it changes anything.</p>
+        <h1 id="t-inizio">The SQL client<br>with no<br>Pro version.</h1>
+        <p class="grande">Visual query builder, charts, schema compare, scheduled queries: elsewhere you often pay for them, here they are already in. Deer Client is an open source app for PostgreSQL, MySQL, SQL Server, Oracle and other databases.</p>
         <p class="azioni">
-          <a class="tasto" href="#che-cosa-fa">See what it does</a>
-          <a class="tasto tasto-vuoto" href="https://github.com/DeerHQ/deer-client">Open the code on GitHub</a>
+          <a class="tasto" href="#scarica">Download Deer Client</a>
+          <a class="tasto tasto-vuoto" href="#perche">Why switch client</a>
         </p>
-        <p class="nota">Open source, for macOS, Windows and Linux. The first public release, 0.1.0, is on its way.</p>
+        <p class="nota">Free, for macOS, Windows and Linux. Version 0.1.2 is a preview: for now, use it on test databases.</p>
       </div>
     </section>
 
     <section class="svolta" data-posa="svolta" data-campo="#ff6600" aria-labelledby="t-svolta">
       <div class="svolta-testo">
-        <h2 id="t-svolta">All your work with data, in a single window.</h2>
-        <p class="grande">A client is the program you open to get into a database: see which tables are there, read the data, change it, query it. Here is how Deer Client does it.</p>
+        <h2 id="t-svolta">Six everyday problems, solved.</h2>
+        <p class="grande">The mistake you only discover after running. The linked rows you look up one table at a time. The DELETE that was missing its WHERE. Here is what changes with Deer Client.</p>
       </div>
     </section>
 
@@ -91,8 +92,8 @@
       <section class="capitolo" data-posa="capitolo" data-demo="scrivi" data-campo="#ff6600" aria-labelledby="t-scrivi">
         <div class="fermo">
           <div class="capitolo-testo">
-            <h2 id="t-scrivi">Write SQL that knows your schema.</h2>
-            <p>Tables, columns and joins complete as you type. A column that does not exist is underlined before you run.</p>
+            <h2 id="t-scrivi">See the mistake before you run.</h2>
+            <p>A column that does not exist is underlined as you type, without waiting for the database to reject it. Tables, columns and joins complete themselves.</p>
           </div>
           <div class="finestra" role="img" aria-label="In the editor a query with a join is typed: completion offers the columns with their types, a wrong name is underlined and fixed, then ten rows of results arrive."><img src="../assets/img/scrivi.webp" width="1400" height="871" loading="lazy" alt=""></div>
         </div>
@@ -101,8 +102,8 @@
       <section class="capitolo" data-posa="capitolo" data-demo="esplora" data-campo="#f04a00" aria-labelledby="t-esplora">
         <div class="fermo">
           <div class="capitolo-testo">
-            <h2 id="t-esplora">Fix data where you read it.</h2>
-            <p>Filter starting from a cell and change values in place. You can see the SQL before saving, and if the database allows it the changes go out in a single transaction.</p>
+            <h2 id="t-esplora">Fix a value without writing an UPDATE.</h2>
+            <p>Filter starting from a cell and change the value right where you read it. You can see the SQL before saving, and if the database allows it the changes go out in a single transaction.</p>
           </div>
           <div class="finestra" role="img" aria-label="In the orders table a filter is set from a cell menu, a value is changed, the SQL that will run is shown, and the change is saved."><img src="../assets/img/esplora.webp" width="1400" height="871" loading="lazy" alt=""></div>
         </div>
@@ -112,7 +113,7 @@
         <div class="fermo">
           <div class="capitolo-testo">
             <h2 id="t-segui">From one row, every row linked to it.</h2>
-            <p>Pick a customer and see all her orders: 82 here. If the database lacks a foreign key, you add it in the client only, without touching the schema.</p>
+            <p>No more throwaway queries, one per table. Pick a customer and see all her orders: 82 here. If a foreign key is missing, you add it in the client only, without touching the schema.</p>
           </div>
           <div class="finestra" role="img" aria-label="In the customers table Ada Moreau is picked: the References panel lists her 82 orders, and the linked row opens from there."><img src="../assets/img/segui.webp" width="1400" height="871" loading="lazy" alt=""></div>
         </div>
@@ -121,8 +122,8 @@
       <section class="capitolo chiaro" data-posa="capitolo" data-demo="vedi" data-campo="#6b1a24" aria-labelledby="t-vedi">
         <div class="fermo">
           <div class="capitolo-testo">
-            <h2 id="t-vedi">The whole schema, at a glance.</h2>
-            <p>The diagram lays itself out. Compare two schemas and get the migration script, to review before you run it.</p>
+            <h2 id="t-vedi">Understand a schema you didn't write.</h2>
+            <p>The table diagram lays itself out. And when two schemas have drifted apart, compare them and get the migration script, to review before you run it.</p>
           </div>
           <div class="finestra" role="img" aria-label="Five tables arrange themselves in a diagram with their relationships; then two schemas are compared and a migration script comes out."><img src="../assets/img/vedi.webp" width="1400" height="871" loading="lazy" alt=""></div>
         </div>
@@ -131,8 +132,8 @@
       <section class="capitolo chiaro" data-posa="capitolo" data-demo="proteggi" data-ferma="0.5" data-campo="#b80f1e" aria-labelledby="t-proteggi">
         <div class="fermo">
           <div class="capitolo-testo">
-            <h2 id="t-proteggi">In production, it asks first.</h2>
-            <p>A PROD connection is red and asks for confirmation on every change. DROP, TRUNCATE, and DELETE or UPDATE without WHERE ask in every environment.</p>
+            <h2 id="t-proteggi">Forgot the WHERE? It asks first.</h2>
+            <p>DROP, TRUNCATE, and DELETE or UPDATE without WHERE ask for confirmation in every environment. A PROD connection is red and asks on every change.</p>
           </div>
           <div class="finestra" role="img" aria-label="On a PROD connection, with the red stripe, a DELETE without WHERE is run: the client asks for confirmation, it is cancelled, and no row changes."><img src="../assets/img/proteggi.webp" width="1400" height="871" loading="lazy" alt=""></div>
         </div>
@@ -141,8 +142,8 @@
       <section class="capitolo chiaro" data-posa="capitolo" data-demo="chiedi" data-campo="#1b1d3a" aria-labelledby="t-chiedi">
         <div class="fermo">
           <div class="capitolo-testo">
-            <h2 id="t-chiedi">The AI suggests. You run it.</h2>
-            <p>It stays off until you set it up, and it can use a model on your own computer. The SQL it writes never runs by itself.</p>
+            <h2 id="t-chiedi">The AI fixes the query. You run it.</h2>
+            <p>When a query fails, it offers the fix as a diff to accept. It stays off until you set it up, it can use a model on your own computer, and its SQL never runs by itself.</p>
           </div>
           <div class="finestra" role="img" aria-label="A query fails because of a misspelt column; “Fix with AI” offers the fix as a diff to accept or reject, and the user runs it."><img src="../assets/img/chiedi.webp" width="1400" height="871" loading="lazy" alt=""></div>
         </div>
@@ -161,6 +162,46 @@
         <p class="grande">A minute and a half of the real app, on a made-up shop. The interface here is in English; it also speaks Italian, German, Spanish, French and Portuguese.</p>
         <video controls preload="none" poster="../assets/img/video.webp" width="1920" height="1080" src="../assets/deer-client.mp4"><a href="../assets/deer-client.mp4">Download the video</a></video>
         <p class="nota">The AI answers in the video come from a test model. Original music by the project.</p>
+      </div>
+    </section>
+
+    <section class="foglio carta" id="perche" data-posa="fuori" data-campo="#0a0b12" aria-labelledby="t-perche">
+      <div class="colonna">
+        <h2 id="t-perche">You already have a client. Why switch?</h2>
+        <p class="grande">It depends on the one you use today.</p>
+        <div class="scelte">
+          <section>
+            <h3>I use DBeaver Community</h3>
+            <div>
+              <p>It is free and open source too, and it does many of the same things well. But it keeps these five features for its paid editions.</p>
+              <table class="confronto">
+                <thead><tr><th scope="col">Feature</th><th scope="col">Deer Client</th><th scope="col">DBeaver Community</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Visual query builder</th><td>included</td><td>paid editions</td></tr>
+                  <tr><th scope="row">Charts from your results</th><td>included</td><td>paid editions</td></tr>
+                  <tr><th scope="row">Schema compare, with the migration script</th><td>included</td><td>paid editions</td></tr>
+                  <tr><th scope="row">Scheduled queries</th><td>included</td><td>paid editions</td></tr>
+                  <tr><th scope="row">Generated test data</th><td>included</td><td>paid editions</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section>
+            <h3>I use SSMS, with AI</h3>
+            <div>
+              <p>SSMS runs only on Windows and works with SQL Server and Microsoft's other SQL databases. With Deer Client you have SQL Server, PostgreSQL, MySQL, Oracle and others in the same window, on macOS and Linux too.</p>
+              <p>The AI in SSMS is GitHub Copilot and needs a GitHub account. Here you choose the service, or a model that runs on your own computer.</p>
+            </div>
+          </section>
+          <section>
+            <h3>When to wait</h3>
+            <div>
+              <p>If you work in production, keep the client you have for now: Deer Client is a preview, and we are still hunting for bugs. DBeaver connects to more databases, and SSMS administers SQL Server in more depth.</p>
+              <p>You can try it without giving anything up: it installs next to the others, and it imports your DBeaver connections, without passwords.</p>
+            </div>
+          </section>
+        </div>
+        <p class="nota">Checked on 29 December 2026 on the official sites: <a href="https://dbeaver.io/">DBeaver Community</a>, <a href="https://dbeaver.com/switch-to-dbeaver-pro/">its editions</a>, <a href="https://dbeaver.com/docs/dbeaver/Managing-Charts/">charts</a>, <a href="https://dbeaver.com/docs/dbeaver/Schema-compare/">schema compare</a>, <a href="https://learn.microsoft.com/en-us/ssms/faq">SSMS</a>, <a href="https://learn.microsoft.com/en-us/ssms/github-copilot/get-started">Copilot in SSMS</a>.</p>
       </div>
     </section>
 
@@ -224,26 +265,33 @@
       </div>
     </section>
 
-    <section class="fine" id="prova" data-posa="fine" data-campo="#ff6600" aria-labelledby="t-fine">
+    <section class="fine" id="scarica" data-posa="fine" data-campo="#ff6600" aria-labelledby="t-fine">
       <img class="cervo-fermo" src="../assets/img/cervo-corna.webp" width="900" height="1000" alt="" loading="lazy">
       <div class="fine-testo">
-        <h2 id="t-fine">Try it from the source.</h2>
-        <p class="grande">Ready-to-install packages will come with 0.1.0. Today Deer Client builds with JDK 25, and the start page has a sample database.</p>
-        <div class="comandi">
-          <pre id="comandi" tabindex="0" aria-label="Commands to build and run"><code>git clone https://github.com/DeerHQ/deer-client.git
-cd deer-client
-./gradlew :app-desktop:run</code></pre>
-          <button type="button" data-copia="comandi">Copy</button>
+        <h2 id="t-fine">Download it and try it.</h2>
+        <p class="grande">Version 0.1.2 is ready. Java is included, and the start page has a sample database.</p>
+        <table class="scarichi" aria-label="Version 0.1.2 packages">
+          <thead><tr><th scope="col">System</th><th scope="col">Installer</th><th scope="col">Portable</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">macOS, Apple silicon</th><td><a href="https://github.com/DeerHQ/deer-client/releases/download/v0.1.2/deer-client-0.1.2-macos-arm64.dmg" aria-label="macOS, Apple silicon, .dmg">.dmg</a></td><td><a href="https://github.com/DeerHQ/deer-client/releases/download/v0.1.2/deer-client-0.1.2-macos-arm64-portable.zip" aria-label="macOS, Apple silicon, portable, .zip">.zip</a></td></tr>
+            <tr><th scope="row">macOS, Intel</th><td><a href="https://github.com/DeerHQ/deer-client/releases/download/v0.1.2/deer-client-0.1.2-macos-x64.dmg" aria-label="macOS, Intel, .dmg">.dmg</a></td><td><a href="https://github.com/DeerHQ/deer-client/releases/download/v0.1.2/deer-client-0.1.2-macos-x64-portable.zip" aria-label="macOS, Intel, portable, .zip">.zip</a></td></tr>
+            <tr><th scope="row">Windows x64</th><td><a href="https://github.com/DeerHQ/deer-client/releases/download/v0.1.2/deer-client-0.1.2-windows-x64.msi" aria-label="Windows x64, .msi">.msi</a></td><td><a href="https://github.com/DeerHQ/deer-client/releases/download/v0.1.2/deer-client-0.1.2-windows-x64-portable.zip" aria-label="Windows x64, portable, .zip">.zip</a></td></tr>
+            <tr><th scope="row">Linux x64</th><td><a href="https://github.com/DeerHQ/deer-client/releases/download/v0.1.2/deer-client-0.1.2-linux-x64.deb" aria-label="Linux x64, .deb">.deb</a> <a href="https://github.com/DeerHQ/deer-client/releases/download/v0.1.2/deer-client-0.1.2-linux-x64.rpm" aria-label="Linux x64, .rpm">.rpm</a></td><td><a href="https://github.com/DeerHQ/deer-client/releases/download/v0.1.2/deer-client-0.1.2-linux-x64-portable.zip" aria-label="Linux x64, portable, .zip">.zip</a></td></tr>
+          </tbody>
+        </table>
+        <div class="avvisi">
+          <p><strong>It is a preview.</strong> Use it on test databases and keep a backup.</p>
+          <p><strong>The packages are not signed yet.</strong> macOS and Windows may warn you or block the app. Check the file against <a href="https://github.com/DeerHQ/deer-client/releases/download/v0.1.2/SHA256SUMS">SHA256SUMS</a>, then on macOS allow it in System Settings, Privacy &amp; Security. On Windows, with Smart App Control on, the app does not start.</p>
+          <p>On Linux you need GTK 3, and the .deb is for Ubuntu 24.04 or later. So far, on Linux it has only been tested in containers.</p>
         </div>
-        <p class="azioni"><a class="tasto" href="https://github.com/DeerHQ/deer-client">Open the code on GitHub</a></p>
-        <p class="nota">Tested by hand on macOS with Apple silicon and on Windows x64. On Linux, so far, only in containers.</p>
+        <p class="azioni"><a class="tasto tasto-vuoto" href="https://github.com/DeerHQ/deer-client/releases/tag/v0.1.2">0.1.2 release notes</a><a class="tasto tasto-vuoto" href="https://github.com/DeerHQ/deer-client">Code on GitHub</a></p>
       </div>
     </section>
   </main>
 
   <footer class="piede">
-    <p>Deer Client, Apache 2.0 license. Database and system names are trademarks of their respective owners.</p>
-    <nav aria-label="Links"><a href="#che-cosa-fa">What it does</a><a href="#database">Databases</a><a href="#riservatezza">Privacy</a><a href="https://github.com/DeerHQ/deer-client">GitHub</a></nav>
+    <p>Deer Client, Apache 2.0 license. Database, product and system names are trademarks of their respective owners.</p>
+    <nav aria-label="Links"><a href="#che-cosa-fa">What it solves</a><a href="#perche">Why switch</a><a href="#database">Databases</a><a href="#riservatezza">Privacy</a><a href="#scarica">Download</a><a href="https://github.com/DeerHQ/deer-client">GitHub</a></nav>
   </footer>
 </body>
 </html>
